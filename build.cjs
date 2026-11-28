@@ -65,10 +65,25 @@ function fourierVisual(name){
  if(name==="fourier-explorer")return `<div class="study-visual"><div class="visual-heading">Fourier-Reihe interaktiv</div><p class="visual-subtitle">Gestrichelt: Originalfunktion. Durchgezogen: Fourier-Teilsumme. Mehr Harmonische ergeben eine bessere Annäherung außerhalb der Sprungstellen.</p><svg viewBox="0 0 340 220" style="width:100%;height:auto" role="img" aria-label="Originalfunktion und Fourier-Teilsumme"><path d="M20 110 H320 M170 10 V205" stroke="currentColor" opacity=".35" fill="none"/><path id="fourier-target" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2" fill="none"/><path id="fourier-curve" stroke="#5288e3" stroke-width="2.2" fill="none"/><g font-size="11" fill="currentColor" text-anchor="middle"><text x="20" y="217">−π</text><text x="170" y="217">0</text><text x="320" y="217">π</text></g></svg><label>Anzahl der Terme N = <output id="fourier-n-out">3</output><input id="fourier-n" type="range" min="1" max="60" value="3" style="width:100%"></label><label>Parameter c = <output id="fourier-c-out">1.30</output><input id="fourier-c" type="range" min=".3" max="3.1" step=".1" value="1.3" style="width:100%"></label><p class="visual-subtitle">Die vertikale Skala passt sich an 1/c an.</p><script>(()=>{const $=id=>document.getElementById(id),n=$('fourier-n'),c=$('fourier-c');function draw(){const N=+n.value,C=+c.value,dx=C*150/Math.PI;$('fourier-n-out').textContent=N;$('fourier-c-out').textContent=C.toFixed(2);$('fourier-target').setAttribute('d','M20 110 H'+(170-dx)+' V175 H170 V45 H'+(170+dx)+' V110 H320');let p='';for(let i=0;i<=800;i++){let x=-Math.PI+2*Math.PI*i/800,y=0;for(let k=1;k<=N;k++)y+=2*(1-Math.cos(k*C))/(Math.PI*C*k)*Math.sin(k*x);p+=(i?' L':'M')+(20+300*i/800)+' '+(110-65*C*y);}$('fourier-curve').setAttribute('d',p);}n.addEventListener('input',draw);c.addEventListener('input',draw);draw();})();</script></div>`;
  throw Error("Unknown Fourier visual");
 }
+function diceCdfVisual(){
+const cumulative=[6,16,24,30,34,36];
+const x=k=>51+51*k;
+const y=n=>165-(n/36)*139;
+let path='M22 165';
+const points=cumulative.map((n,k)=>{
+const before=k===0?0:cumulative[k-1];
+path+=' H'+x(k)+' M'+x(k)+' '+y(n);
+return '<circle cx="'+x(k)+'" cy="'+y(before)+'" r="4" fill="var(--paper)" stroke="var(--study-blue)" stroke-width="2"/><circle cx="'+x(k)+'" cy="'+y(n)+'" r="4" fill="var(--study-blue)"/>';
+}).join('');
+path+=' H365';
+const labels=cumulative.map((_,k)=>'<text x="'+x(k)+'" y="184">'+k+'</text>').join('');
+return '<figure class="study-visual cdf-visual"><svg viewBox="0 0 390 193" role="img" aria-label="Treppenfunktion mit Sprüngen an den Stellen 0 bis 5. Höhe nach dem letzten Sprung: 1."><path d="M35 20 V165 H370 M35 26 H365 M35 95.5 H365" fill="none" stroke="var(--muted)" stroke-opacity=".42"/><g fill="var(--muted)" font-size="14" text-anchor="middle">'+labels+'<text x="16" y="31">1</text><text x="16" y="101">½</text><text x="16" y="169">0</text><text x="377" y="174">x</text><text x="36" y="14">F(x)</text></g><path d="'+path+'" stroke="var(--study-blue)" stroke-width="2.5" fill="none"/>'+points+'</svg><figcaption>Der ausgefüllte Punkt gehört zum Funktionswert an der Sprungstelle.</figcaption></figure>';
+}
 function studyVisual(name){
 if(name.startsWith('fourier-'))return fourierVisual(name);
 if(name.startsWith('least-squares-'))return leastSquaresVisual(name);
 if(name==='taylor-derivatives')return taylorDerivatives();
+if(name==='dice-cdf')return diceCdfVisual();
 const frac=(d,sign="",cls="")=>`<span class="fraction-term ${cls}"><span class="term-sign">${sign}</span><span class="stack-fraction"><span>1</span><span>${d}</span></span></span>`;
 const key=(cls,label)=>`<span class="visual-key"><span class="key-dot ${cls}"></span>${label}</span>`;
 if(name==="telescope"){
@@ -94,14 +109,42 @@ return `<div class="study-visual"><div class="visual-heading">Das Muster in Zwei
 throw Error("Unknown study visual: "+name);
 }
 function colorNativeMath(html){return html.replace(/<mi>(q|a|A|B)<\/mi>/g,(_,v)=>`<mi class="math-param-${v}">${v}</mi>`)}
-function renderPage(raw,tpl,math){
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderStudyTable({caption,rows},inline){
+const [head,...body]=rows;
+if(!head||!body.length||head.length<2||rows.some(row=>row.length!==head.length)){
+throw Error('Malformed study table: '+caption);
+}
+const header=head.map(cell=>'<th scope="col">'+inline(cell)+'</th>').join('');
+const data=body.map(([label,...cells])=>'<tr><th scope="row">'+inline(label)+'</th>'+cells.map(cell=>'<td>'+inline(cell)+'</td>').join('')+'</tr>').join('');
+return '<div class="visual-scroll study-table-wrap" tabindex="0" role="region" aria-label="'+esc(caption)+'"><table class="study-table"><caption>'+esc(caption)+'</caption><thead><tr>'+header+'</tr></thead><tbody>'+data+'</tbody></table></div>';
+}
+function chapterLink({id,title}){
+return '<a href="#'+id+'">'+esc(title.replace(/^Aufgabe /,''))+'</a>';
+}
+function renderStudyContents(chapters){
+const base=chapters.filter(chapter=>chapter.title.startsWith('Aufgabe '));
+const variants=chapters.filter(chapter=>chapter.title.startsWith('Variante '));
+return '<section class="study-contents" aria-labelledby="stop-inhalt"><h2 id="stop-inhalt">Aufgabenübersicht</h2><div class="study-contents-grid"><div><h3>Basisklausur PI24</h3>'+base.map(chapterLink).join('')+'</div><div><h3>Übungsvarianten</h3>'+variants.map(chapterLink).join('')+'</div></div></section>';
+}
+function renderPage(raw,tpl,math,{footer='Analysis · Lernskript zur Prüfungsvorbereitung'}={}){
 const inline=s=>s.split(/(\$[^$]+\$)/g).map(y=>y.startsWith('$')&&y.endsWith('$')?math(y.slice(1,-1)):esc(y)).join('');
-let html='',nav=[],n=0,section=false,sub=0,panel=false;
+const chapters=[];
+let html='',n=0,section=false,sub=0,panel=false,table=null;
 for(const line of raw.trim().split(/\r?\n/)){
+if(table){
+if(line==='@endtable'){
+html+=renderStudyTable(table,inline);
+table=null;
+}else if(line.trim()){
+table.rows.push(line.split(' | ').map(cell=>cell.trim()));
+}
+continue;
+}
+if(line.startsWith('@table ')){table={caption:line.slice(7),rows:[]};continue;}
+if(line==='@contents'){html+='{{CHAPTER_DIRECTORY}}';continue;}
 if(line.startsWith('# ')){html+='<h1>'+esc(line.slice(2))+'</h1>';continue;}
 if(line.startsWith('@subtitle ')){html+='<p class="subtitle">'+esc(line.slice(10))+'</p>';continue;}
-if(line.startsWith('## ')){if(section)html+='</section>';const id='kapitel-'+ ++n;sub=0;const title=line.slice(3);nav.push('<a href="#'+id+'">'+esc(title.replace(/^Aufgabe /,''))+'</a>');html+='<section id="'+id+'" class="chapter"><header class="chapter-head"><span class="eyebrow">PRÜFUNGSVORBEREITUNG</span><h2>'+esc(title)+'</h2></header>';section=true;continue;}
+if(line.startsWith('## ')){if(section)html+='</section>';const id='kapitel-'+ ++n;sub=0;const title=line.slice(3);chapters.push({id,title});html+='<section id="'+id+'" class="chapter"><header class="chapter-head"><span class="eyebrow">PRÜFUNGSVORBEREITUNG</span><h2>'+esc(title)+'</h2></header>';section=true;continue;}
 if(line==='@formulas'){if(panel)throw Error('Nested panel');panel=true;html+='<section class="formula-panel" aria-labelledby="formeln-'+n+'"><h3 id="formeln-'+n+'">Allgemeine Formeln</h3><p class="panel-caption">Diese Formeln kennen und auf andere Aufgaben übertragen.</p>';continue;}
 if(line==='@endformulas'){if(!panel)throw Error('Unmatched panel');panel=false;html+='</section>';continue;}
 if(line.startsWith('@rule ')){html+='<h4>'+inline(line.slice(6))+'</h4>';continue;}
@@ -112,8 +155,9 @@ if(line.startsWith('@source ')){html+='<p class="source">'+esc(line.slice(8))+'<
 if(/^!?\$\$/.test(line)){if(!line.endsWith('$$'))throw Error('Math delimiter');const result=line.startsWith('!');html+='<div class="equation'+(result?' result':'')+'">'+(result?'<span class="result-label">ERGEBNIS</span>':'')+math(line.slice(result?3:2,-2),true)+'</div>';continue;}
 if(line.trim())html+='<p'+(!section?' class="study-intro"':'')+'>'+inline(line)+'</p>';
 }
-if(panel)throw Error('Unclosed panel');if(section)html+='</section>';html+='<p class="footer">Analysis · Lernskript zur Prüfungsvorbereitung</p>';
-return tpl.replace('{{NAV}}',()=>nav.join('')).replace('{{CONTENT}}',()=>html);
+if(table)throw Error('Unclosed study table');
+if(panel)throw Error('Unclosed panel');if(section)html+='</section>';html+='<p class="footer">'+esc(footer)+'</p>';
+return tpl.replace('{{NAV}}',()=>chapters.map(chapterLink).join('')).replace('{{CONTENT}}',()=>html.replace('{{CHAPTER_DIRECTORY}}',()=>renderStudyContents(chapters)));
 }
 function renderFormulaLibrary(page,tpl){
 const nav=page.match(/<nav aria-label="Kapitel">([\s\S]*?)<\/nav>/)?.[1];
@@ -137,9 +181,23 @@ const content='<h1>Formelsammlung</h1><p class="subtitle">Alle allgemeinen Forme
 return tpl.replace("Analysis – Mein Lernskript</title>","Formelsammlung – Analysis</title>").replace("<body>","<body data-view=\"formulas\">").replace('<a class="formula-link" href="./formelsammlung.html">','<a class="formula-link" href="./formelsammlung.html" aria-current="page">').replace('{{NAV}}',()=>nav.replace(/href="#kapitel-/g,'href="./index.html#kapitel-')).replace('{{CONTENT}}',()=>content);
 }
 const template=read('template.html');
-const page=colorNativeMath(renderPage(read('lernskript.md'),template,math));
-const formulaLibrary=renderFormulaLibrary(page,template);
+const semesterOnly=process.argv.includes('--semester');
+let page, formulaLibrary;
+if(!semesterOnly){
+page=colorNativeMath(renderPage(read('lernskript.md'),template,math));
+formulaLibrary=renderFormulaLibrary(page,template);
+}
+const semesterTemplate=template
+.replace('<title>Analysis – Mein Lernskript</title>','<title>Mathe 3. Semester – Statistik und Optimierung</title>')
+.replace(/<meta name="description"[^>]+>/,'<meta name="description" content="Statistik und Optimierung mit sieben vollständig gerechneten Klausuraufgaben und drei Übungsvarianten.">')
+.replace('<div class="brand">Analysis</div>','<div class="brand">Mathe 3. Semester</div>')
+.replace('<a class="semester-link" href="./mathe-3-semester.html">Mathe 3. Semester</a>','<a class="semester-link" href="./index.html">Analysis – Lernskript</a>')
+.replace('<span>Formelsammlung</span>','<span>Analysis-Formelsammlung</span>');
+const semesterPage=renderPage(read('mathe-3-semester.md'),semesterTemplate,math,{footer:'Statistik und Optimierung · Mathe 3. Semester'});
 if(errors.length){console.error('Math errors:',errors);process.exit(1)}
+if(!semesterOnly){
 fs.writeFileSync(path.join(__dirname,'index.html'),page);
 fs.writeFileSync(path.join(__dirname,'formelsammlung.html'),formulaLibrary);
+}
+fs.writeFileSync(path.join(__dirname,'mathe-3-semester.html'),semesterPage);
 console.log('Rendered',count,'formulas; no MathJax errors.');

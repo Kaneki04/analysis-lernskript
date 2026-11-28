@@ -1,6 +1,6 @@
-# Analysis – Mein Lernskript
+# Mathe – Mein Lernskript
 
-Deutschsprachige Lernwebsite zur Analysis-Prüfung mit vorgerenderten LaTeX-Formeln, mobiloptimiertem Layout, Hell-/Dunkelmodus und Druckansicht.
+Deutschsprachige Lernwebsite für die Analysis-Prüfung im 2. Semester und Statistik und Optimierung im 3. Semester mit vorgerenderten LaTeX-Formeln, mobiloptimiertem Layout, Hell-/Dunkelmodus und Druckansicht.
 
 **Quellen:** Aus `lernskript.md` entstehen `index.html` (Analysis) und `formelsammlung.html` (Formelübersicht für Analysis). `mathe-3-semester.md` ist die Quelle für die STOP-Klausuraufgaben und ihre Lösungswege in `mathe-3-semester.html`. Die Formelübersicht übernimmt die allgemeinen Formelblöcke aus dem Analysis-Lernskript automatisch.
 

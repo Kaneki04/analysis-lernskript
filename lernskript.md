@@ -1,5 +1,5 @@
-# Analysis – Mein Lernskript
-@subtitle Mündliche Wiederholungsprüfung
+# Mündliche Prüfung · 2. Semester
+@subtitle Analysis · Mündliche Wiederholungsprüfung
 Mein Ziel: Ich möchte nicht nur Formeln auswendig lernen, sondern verstehen, was ich berechne, warum ich es berechne und wie ich bei einer anderen Aufgabenstellung selbstständig vorgehen kann.
 ## Aufgabe 1A – Geometrische Reihe
 ### Aufgabenstellung

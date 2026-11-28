@@ -1,5 +1,6 @@
 const fs=require('node:fs');
 const path=require('node:path');
+const {pageTemplate,shareMathGlyphs}=require('./layout.cjs');
 const {mathjax}=require('mathjax-full/js/mathjax.js');
 const {TeX}=require('mathjax-full/js/input/tex.js');
 const {SVG}=require('mathjax-full/js/output/svg.js');
@@ -178,26 +179,21 @@ topics+='<a href="#formeln-'+id+'">'+title.replace(/^Aufgabe /,"")+'</a>';
 sections+='<section id="formeln-'+id+'" class="library-chapter" aria-labelledby="formelthema-'+id+'"><h2 id="formelthema-'+id+'">'+title+'</h2><a class="exercise-link" href="./index.html#kapitel-'+id+'">Zur vollständigen Aufgabe <span aria-hidden="true">↗</span></a><div class="formula-panel">'+body+'</div></section>';
 }
 const content='<h1>Formelsammlung</h1><p class="subtitle">Alle allgemeinen Formeln auf einen Blick</p><p class="formula-library-intro">Die wichtigsten Rechenregeln und Voraussetzungen aus allen bisher bearbeiteten Aufgaben. Nur allgemeine Formeln, ohne die ausführlichen Musterlösungen.</p><div class="library-meta"><span>'+panels.length+' Themenbereiche · '+ruleCount+' Rechenregeln · '+formulaCount+' Formelblöcke</span><a href="./index.html">Zum Lernskript</a></div><div class="library-topics" aria-label="Formelthemen">'+topics+'</div>'+sections+'<p class="footer">Analysis · Formelsammlung</p>';
-return tpl.replace("Analysis – Mein Lernskript</title>","Formelsammlung – Analysis</title>").replace("<body>","<body data-view=\"formulas\">").replace('<a class="formula-link" href="./formelsammlung.html">','<a class="formula-link" href="./formelsammlung.html" aria-current="page">').replace('{{NAV}}',()=>nav.replace(/href="#kapitel-/g,'href="./index.html#kapitel-')).replace('{{CONTENT}}',()=>content);
+return tpl.replace('{{NAV}}',()=>nav.replace(/href="#kapitel-/g,'href="./index.html#kapitel-')).replace('{{CONTENT}}',()=>content);
 }
 const template=read('template.html');
 const semesterOnly=process.argv.includes('--semester');
 let page, formulaLibrary;
 if(!semesterOnly){
-page=colorNativeMath(renderPage(read('lernskript.md'),template,math));
-formulaLibrary=renderFormulaLibrary(page,template);
+page=colorNativeMath(renderPage(read('lernskript.md'),pageTemplate(template,'oral'),math));
+formulaLibrary=renderFormulaLibrary(page,pageTemplate(template,'formulas'));
 }
-const semesterTemplate=template
-.replace('<title>Analysis – Mein Lernskript</title>','<title>Mathe 3. Semester – Statistik und Optimierung</title>')
-.replace(/<meta name="description"[^>]+>/,'<meta name="description" content="Statistik und Optimierung mit sieben vollständig gerechneten Klausuraufgaben und drei Übungsvarianten.">')
-.replace('<div class="brand">Analysis</div>','<div class="brand">Mathe 3. Semester</div>')
-.replace('<a class="semester-link" href="./mathe-3-semester.html">Mathe 3. Semester</a>','<a class="semester-link" href="./index.html">Analysis – Lernskript</a>')
-.replace('<span>Formelsammlung</span>','<span>Analysis-Formelsammlung</span>');
+const semesterTemplate=pageTemplate(template,'semester');
 const semesterPage=renderPage(read('mathe-3-semester.md'),semesterTemplate,math,{footer:'Statistik und Optimierung · Mathe 3. Semester'});
 if(errors.length){console.error('Math errors:',errors);process.exit(1)}
 if(!semesterOnly){
-fs.writeFileSync(path.join(__dirname,'index.html'),page);
-fs.writeFileSync(path.join(__dirname,'formelsammlung.html'),formulaLibrary);
+fs.writeFileSync(path.join(__dirname,'index.html'),shareMathGlyphs(page));
+fs.writeFileSync(path.join(__dirname,'formelsammlung.html'),shareMathGlyphs(formulaLibrary));
 }
-fs.writeFileSync(path.join(__dirname,'mathe-3-semester.html'),semesterPage);
+fs.writeFileSync(path.join(__dirname,'mathe-3-semester.html'),shareMathGlyphs(semesterPage));
 console.log('Rendered',count,'formulas; no MathJax errors.');

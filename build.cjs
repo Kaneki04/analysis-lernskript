@@ -150,7 +150,7 @@ return '<section class="study-contents" aria-labelledby="stop-inhalt"><h2 id="st
 function renderPage(raw,tpl,math,{footer='Analysis · Lernskript zur Prüfungsvorbereitung'}={}){
 const inline=s=>s.split(/(\$[^$]+\$)/g).map(y=>y.startsWith('$')&&y.endsWith('$')?math(y.slice(1,-1)):esc(y)).join('');
 const chapters=[];
-let html='',n=0,section=false,sub=0,panel=false,table=null;
+let html='',n=0,section=false,sub=0,panel=false,table=null,details=false;
 for(const line of raw.trim().split(/\r?\n/)){
 if(table){
 if(line==='@endtable'){
@@ -165,18 +165,37 @@ if(line.startsWith('@table ')){table={caption:line.slice(7),rows:[]};continue;}
 if(line==='@contents'){html+='{{CHAPTER_DIRECTORY}}';continue;}
 if(line.startsWith('# ')){html+='<h1>'+esc(line.slice(2))+'</h1>';continue;}
 if(line.startsWith('@subtitle ')){html+='<p class="subtitle">'+esc(line.slice(10))+'</p>';continue;}
+if(line.startsWith('@details ')){
+if(details)throw Error('Nested details');
+details=true;
+html+='<details class="solution-details"><summary>'+esc(line.slice(9))+'</summary><div class="solution-details-body">';
+continue;
+}
+if(line==='@enddetails'){
+if(!details)throw Error('Unmatched details');
+details=false;
+html+='</div></details>';
+continue;
+}
+if(line.startsWith('## ')&&details)throw Error('Unclosed details');
 if(line.startsWith('## ')){if(section)html+='</section>';const id='kapitel-'+ ++n;sub=0;const title=line.slice(3);chapters.push({id,title});html+='<section id="'+id+'" class="chapter"><header class="chapter-head"><span class="eyebrow">PRÜFUNGSVORBEREITUNG</span><h2>'+esc(title)+'</h2></header>';section=true;continue;}
 if(line==='@formulas'){if(panel)throw Error('Nested panel');panel=true;html+='<section class="formula-panel" aria-labelledby="formeln-'+n+'"><h3 id="formeln-'+n+'">Allgemeine Formeln</h3><p class="panel-caption">Diese Formeln kennen und auf andere Aufgaben übertragen.</p>';continue;}
 if(line==='@endformulas'){if(!panel)throw Error('Unmatched panel');panel=false;html+='</section>';continue;}
 if(line.startsWith('@rule ')){html+='<h4>'+inline(line.slice(6))+'</h4>';continue;}
-if(line.startsWith('### ')){html+='<h3 id="kapitel-'+n+'-schritt-'+ ++sub+'">'+esc(line.slice(4))+'</h3>';continue;}
+if(line.startsWith('### ')){
+const [,title,id]=line.slice(4).match(/^(.*?)(?: \{#([a-z][a-z0-9-]*)\})?$/);
+html+='<h3 id="'+(id??('kapitel-'+n+'-schritt-'+ ++sub))+'">'+esc(title)+'</h3>';
+continue;
+}
 if(line.startsWith('#### ')){html+='<h4>'+esc(line.slice(5))+'</h4>';continue;}
+if(line.startsWith('##### ')){html+='<h5>'+esc(line.slice(6))+'</h5>';continue;}
 if(line.startsWith('@visual ')){html+=studyVisual(line.slice(8));continue;}
 if(line.startsWith('@source ')){html+='<p class="source">'+esc(line.slice(8))+'</p>';continue;}
 if(/^!?\$\$/.test(line)){if(!line.endsWith('$$'))throw Error('Math delimiter');const result=line.startsWith('!');html+='<div class="equation'+(result?' result':'')+'">'+(result?'<span class="result-label">ERGEBNIS</span>':'')+math(line.slice(result?3:2,-2),true)+'</div>';continue;}
 if(line.trim())html+='<p'+(!section?' class="study-intro"':'')+'>'+inline(line)+'</p>';
 }
 if(table)throw Error('Unclosed study table');
+if(details)throw Error('Unclosed details');
 if(panel)throw Error('Unclosed panel');if(section)html+='</section>';html+='<p class="footer">'+esc(footer)+'</p>';
 return tpl.replace('{{NAV}}',()=>chapters.map(chapterLink).join('')).replace('{{CONTENT}}',()=>html.replace('{{CHAPTER_DIRECTORY}}',()=>renderStudyContents(chapters)));
 }

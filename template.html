@@ -95,6 +95,15 @@ main>.subtitle{color:var(--accent);font-weight:650;margin-top:9px;margin-bottom:
 .main{margin:0;width:100%;padding-top:23px}
 }
 @media print{.main{width:100%;margin:0;padding-top:0}}
+#aufgabe-6-kurzloesung ~ h4{color:var(--accent);margin:25px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+#aufgabe-6-kurzloesung ~ h5{font-size:.97rem;line-height:1.4;margin:13px 0 3px}
+#aufgabe-6-kurzloesung ~ h5+p{margin:3px 0 8px;line-height:1.55}
+.solution-details{margin:24px 0 0;border:1px solid var(--formula-border);border-radius:9px}
+.solution-details>summary{padding:11px 14px;color:var(--formula-ink);background:var(--formula-bg);border-radius:8px;font-weight:700;cursor:pointer}
+.solution-details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.solution-details[open]>summary{border-radius:8px 8px 0 0;border-bottom:1px solid var(--formula-border)}
+.solution-details-body{padding:0 clamp(10px,2vw,20px) 10px;min-width:0}
+@media print{.solution-details{border:0}.solution-details>summary{display:none}.solution-details-body{padding:0}}
 </style></head><body data-view="{{VIEW}}"><a class="skip" href="#content">Zum Lernskript</a><aside class="sidebar">
 <a class="site-brand" href="./index.html"><img src="./favicon.svg" width="34" height="34" alt=""><span>Mathe – Mein Lernskript</span></a>
 <div class="subject-links" role="group" aria-label="Lernbereiche">
@@ -127,6 +136,9 @@ if(chapters.length){
   addEventListener('scroll',()=>{cancelAnimationFrame(activeFrame);activeFrame=requestAnimationFrame(markChapter)},{passive:true});
   markChapter();
 }
+document.addEventListener('toggle', event=>{
+  if(event.target.matches('.solution-details[open]'))scheduleFit();
+},true);
 function fitEquations(){
  const items=[...document.querySelectorAll('.equation')].map(box=>({box,math:box.querySelector(':scope > mjx-container[display="true"], :scope > math[display="block"]')})).filter(item=>item.math);
  for(const {math} of items)math.style.removeProperty('font-size');

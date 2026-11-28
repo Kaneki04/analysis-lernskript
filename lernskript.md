@@ -400,6 +400,60 @@ Binomische Potenzen ausmultiplizieren, Exponenten beim Multiplizieren addieren, 
 ## Aufgabe 6 – Fourier-Reihe und Satz von Parseval
 ### Aufgabenstellung (6 Punkte)
 „Man entwickele f(x,c) in einer Fourier-Reihe. Wie sehen die F-Koeffizienten für kleine c aus? Man berechne die Reihe der quadrierten F-Koeffizienten mit dem Satz von Parseval! Man berechne mit der Regel von L'Hospital die F-Koeffizienten für c=0.“
+
+### Kurzlösung {#aufgabe-6-kurzloesung}
+#### Teil 1 – Fourier-Koeffizienten und Fourier-Reihe
+##### 1. Gegebene Funktion ablesen
+Für $0<c\le\pi$ gilt $f(x,c)=-1/c$ auf $(-c,0]$, $f(x,c)=1/c$ auf $(0,c]$ und sonst $f(x,c)=0$ auf $[-\pi,\pi]$.
+##### 2. Koeffizientenformeln ansetzen
+Integriere $f$, $f\cos(nx)$ und $f\sin(nx)$ über $[-\pi,\pi]$, jeweils mit dem Vorfaktor $1/\pi$. Das ergibt $a_0$, $a_n$ und $b_n$.
+##### 3. Symmetrie prüfen
+Links und rechts stehen entgegengesetzte Werte. $f$ ist bis auf einzelne Randpunkte ungerade. Auch $f\cos(nx)$ ist ungerade, daher $a_0=a_n=0$.
+##### 4. Integral für bₙ aufteilen
+Außerhalb von $[-c,c]$ ist $f=0$. Auf den beiden Hälften liefern $f$ und $\sin(nx)$ zusammen ein gerades Produkt. Nimm daher das rechte Integral doppelt.
+$$b_n=\frac{2}{\pi c}\int_0^c\sin(nx)\,dx$$
+##### 5. Integrieren und Grenzen einsetzen
+!$$b_n=\frac{2}{\pi c}\Bigl[-\frac{\cos(nx)}{n}\Bigr]_0^c=\frac{2(1-\cos(nc))}{\pi cn}$$
+##### 6. Fourier-Reihe aufstellen
+Setze $b_n$ vor $\sin(nx)$ ein. Die Kosinusterme und der konstante Term fallen weg.
+!$$f(x,c)\sim\sum_{n=1}^{\infty}\frac{2(1-\cos(nc))}{\pi cn}\sin(nx)$$
+
+#### Teil 2 – Fourier-Koeffizienten für kleine c
+##### 1. Taylor-Näherung wählen
+Nahe $z=0$ reichen die ersten beiden Terme, $\cos(z)\approx1-z^2/2$.
+##### 2. Argument einsetzen
+Setze $z=nc$ ein. Für festes $n$ und kleines $c$ gilt $\cos(nc)\approx1-n^2c^2/2$.
+##### 3. In bₙ einsetzen und kürzen
+Im Zähler bleibt $2(1-(1-n^2c^2/2))=n^2c^2$. Teile durch $\pi cn$.
+!$$b_n\approx\frac{nc}{\pi},\qquad a_0=a_n=0$$
+
+#### Teil 3 – Satz von Parseval
+##### 1. Parseval ansetzen
+Wegen $a_0=a_n=0$ bleibt nur die Summe der $b_n^2$.
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x,c)^2\,dx$$
+##### 2. Funktionswerte quadrieren
+Auf beiden mittleren Abschnitten ergibt $(\pm1/c)^2=1/c^2$. Außen gilt $0^2=0$.
+##### 3. Integral aufteilen
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\left(\int_{-c}^0\frac{1}{c^2}\,dx+\int_0^c\frac{1}{c^2}\,dx\right)$$
+##### 4. Beide Integrale einzeln ausrechnen
+Stammfunktion $x/c^2$ einsetzen. Rechne jeweils obere Grenze minus untere Grenze.
+$$\begin{aligned}\Bigl[\frac{x}{c^2}\Bigr]_{-c}^0&=\frac{0-(-c)}{c^2}=\frac1c\\[3pt]\Bigl[\frac{x}{c^2}\Bigr]_0^c&=\frac{c-0}{c^2}=\frac1c\end{aligned}$$
+!$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\left(\frac1c+\frac1c\right)=\frac{2}{\pi c}$$
+##### 5. bₙ einsetzen und die Summe freistellen
+Setze $b_n$ ein und ziehe den konstanten Faktor aus der Summe.
+$$\frac{4}{\pi^2c^2}\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}$$
+Multipliziere mit $\pi^2c^2/4$.
+!$$\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}\cdot\frac{\pi^2c^2}{4}=\frac{\pi c}{2}$$
+
+#### Teil 4 – Grenzwert mit L’Hospital
+##### 1. Auf 0/0 prüfen
+Halte $n$ fest. Im Quotienten $(1-\cos(nc))/c$ gehen Zähler und Nenner für $c\to0^+$ gegen null.
+##### 2. Zähler und Nenner getrennt ableiten
+Nach $c$ ableiten. Der Zähler ergibt $n\sin(nc)$ und der Nenner $1$.
+##### 3. Grenzwert ausrechnen
+!$$\lim_{c\to0^+}b_n=\frac{2}{\pi n}\lim_{c\to0^+}n\sin(nc)=0$$
+
+@details Ausführliche Erklärung anzeigen
 Wir lösen diese vier Fragen nacheinander. Das Ergebnis aus Teil 1 brauchen wir für alle weiteren Teile.
 @visual fourier-roadmap
 ### Zuerst: Was ist überhaupt eine Fourier-Reihe?
@@ -596,4 +650,5 @@ $$\frac1{\pi}\int_{-\pi}^{\pi}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n
 $$\lim_{c\to0}\frac{u(c)}{v(c)}=\lim_{c\to0}\frac{u'(c)}{v'(c)}$$
 Nur unter den Voraussetzungen der Regel anwenden.
 @endformulas
+@enddetails
 @source Grundlage: analysis(4).pdf, Seiten 29–36, und unsere gemeinsame schrittweise Besprechung. Die komplexe Fourier-Notation aus dem PDF ist für diese reelle Lösung nicht erforderlich.

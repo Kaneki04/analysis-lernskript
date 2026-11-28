@@ -193,6 +193,10 @@ return '<div class="quick-tile '+tone+'"><dt>'+inline(label)+'</dt><dd>'+inline(
 html+='<dl class="quick-tiles">'+tiles.join('')+'</dl>';
 continue;
 }
+if(quickPart&&line.startsWith('@formula ')){
+html+='<div class="equation quick-formula"><span class="quick-formula-label">Allgemeine Formel</span>'+math(line.slice(9),true)+'</div>';
+continue;
+}
 if(line.startsWith('@details ')){
 if(details)throw Error('Nested details');
 details=true;

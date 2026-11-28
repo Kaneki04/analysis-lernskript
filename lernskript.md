@@ -402,56 +402,63 @@ Binomische Potenzen ausmultiplizieren, Exponenten beim Multiplizieren addieren, 
 „Man entwickele f(x,c) in einer Fourier-Reihe. Wie sehen die F-Koeffizienten für kleine c aus? Man berechne die Reihe der quadrierten F-Koeffizienten mit dem Satz von Parseval! Man berechne mit der Regel von L'Hospital die F-Koeffizienten für c=0.“
 
 ### Kurzlösung {#aufgabe-6-kurzloesung}
+@quick
 #### Teil 1 – Fourier-Koeffizienten und Fourier-Reihe
-##### 1. Gegebene Funktion ablesen
-Für $0<c\le\pi$ gilt $f(x,c)=-1/c$ auf $(-c,0]$, $f(x,c)=1/c$ auf $(0,c]$ und sonst $f(x,c)=0$ auf $[-\pi,\pi]$.
-##### 2. Koeffizientenformeln ansetzen
-Integriere $f$, $f\cos(nx)$ und $f\sin(nx)$ über $[-\pi,\pi]$, jeweils mit dem Vorfaktor $1/\pi$. Das ergibt $a_0$, $a_n$ und $b_n$.
-##### 3. Symmetrie prüfen
-Links und rechts stehen entgegengesetzte Werte. $f$ ist bis auf einzelne Randpunkte ungerade. Auch $f\cos(nx)$ ist ungerade, daher $a_0=a_n=0$.
-##### 4. Integral für bₙ aufteilen
-Außerhalb von $[-c,c]$ ist $f=0$. Auf den beiden Hälften liefern $f$ und $\sin(nx)$ zusammen ein gerades Produkt. Nimm daher das rechte Integral doppelt.
-$$b_n=\frac{2}{\pi c}\int_0^c\sin(nx)\,dx$$
-##### 5. Integrieren und Grenzen einsetzen
-!$$b_n=\frac{2}{\pi c}\Bigl[-\frac{\cos(nx)}{n}\Bigr]_0^c=\frac{2(1-\cos(nc))}{\pi cn}$$
-##### 6. Fourier-Reihe aufstellen
-Setze $b_n$ vor $\sin(nx)$ ein. Die Kosinusterme und der konstante Term fallen weg.
+##### 1. Funktion ablesen
+$f(x,c)$ auf $[-\pi,\pi]$, mit $0<c\leq\pi$.
+@tiles plain :: $[-\pi,-c]$ :: $0$ | tail :: $(-c,0]$ :: $-1/c$ | keep :: $(0,c]$ :: $+1/c$ | plain :: $(c,\pi]$ :: $0$
+##### 2. Integrale ansetzen
+Jeweils $\frac{1}{\pi}\int_{-\pi}^{\pi}(\ldots)\,dx$.
+@tiles pair-7 :: $a_0$ :: $f$ | pair-7 :: $a_n$ :: $f\cos(nx)$ | pair-5 :: $b_n$ :: $f\sin(nx)$
+##### 3. Symmetrie nutzen
+$f$ ist bis auf Randpunkte ungerade.
+@tiles pair-7 :: $f$ und $f\cos(nx)$ :: ungerade → $a_0=a_n=0$ | pair-5 :: $f\sin(nx)$ :: gerade → $b_n$ berechnen
+##### 4. Rechtes Integral verdoppeln
+Außen $f=0$. Die mittleren Integrale sind gleich groß.
+$$b_n=\frac{\class{pair-5}{2}}{\pi c}\int_0^c\sin(nx)\,dx$$
+##### 5. Grenzen einsetzen
+$$\begin{aligned}b_n&=\frac{2}{\pi c}\Bigl[-\frac{\cos(nx)}{n}\Bigr]_0^c\\&=\frac{2(\class{keep}{1}-\class{tail}{\cos(nc)})}{\pi cn}\end{aligned}$$
+##### 6. Sinusreihe aufstellen
+$b_n$ vor $\sin(nx)$ einsetzen.
 !$$f(x,c)\sim\sum_{n=1}^{\infty}\frac{2(1-\cos(nc))}{\pi cn}\sin(nx)$$
 
-#### Teil 2 – Fourier-Koeffizienten für kleine c
-##### 1. Taylor-Näherung wählen
-Nahe $z=0$ reichen die ersten beiden Terme, $\cos(z)\approx1-z^2/2$.
+#### Teil 2 – Koeffizienten für kleine c
+##### 1. Kosinus entwickeln
+$$\cos(z)\approx 1-\frac{z^2}{2}\qquad(z\approx0)$$
 ##### 2. Argument einsetzen
-Setze $z=nc$ ein. Für festes $n$ und kleines $c$ gilt $\cos(nc)\approx1-n^2c^2/2$.
+$$z=\class{pair-6}{nc}\quad\Rightarrow\quad\cos(nc)\approx1-\frac{(nc)^2}{2}$$
 ##### 3. In bₙ einsetzen und kürzen
-Im Zähler bleibt $2(1-(1-n^2c^2/2))=n^2c^2$. Teile durch $\pi cn$.
-!$$b_n\approx\frac{nc}{\pi},\qquad a_0=a_n=0$$
+$\class{pair-7}{1-1}=0$. Je ein $n$ und $c$ kürzen.
+!$$b_n\approx\frac{2\cdot(nc)^2/2}{\pi cn}=\frac{nc}{\pi},\qquad a_0=a_n=0$$
 
 #### Teil 3 – Satz von Parseval
 ##### 1. Parseval ansetzen
-Wegen $a_0=a_n=0$ bleibt nur die Summe der $b_n^2$.
+$a_0=a_n=0$.
 $$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x,c)^2\,dx$$
 ##### 2. Funktionswerte quadrieren
-Auf beiden mittleren Abschnitten ergibt $(\pm1/c)^2=1/c^2$. Außen gilt $0^2=0$.
+@tiles tail :: Links :: $(-1/c)^2=1/c^2$ | keep :: Rechts :: $(+1/c)^2=1/c^2$ | plain :: Außen :: $0^2=0$
 ##### 3. Integral aufteilen
-$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\left(\int_{-c}^0\frac{1}{c^2}\,dx+\int_0^c\frac{1}{c^2}\,dx\right)$$
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}(J_2+J_3)$$
+@tiles tail :: $J_2$ · links :: $\int_{-c}^{0}\frac{1}{c^2}\,dx$ | keep :: $J_3$ · rechts :: $\int_0^c\frac{1}{c^2}\,dx$
 ##### 4. Beide Integrale einzeln ausrechnen
-Stammfunktion $x/c^2$ einsetzen. Rechne jeweils obere Grenze minus untere Grenze.
-$$\begin{aligned}\Bigl[\frac{x}{c^2}\Bigr]_{-c}^0&=\frac{0-(-c)}{c^2}=\frac1c\\[3pt]\Bigl[\frac{x}{c^2}\Bigr]_0^c&=\frac{c-0}{c^2}=\frac1c\end{aligned}$$
+Stammfunktion $x/c^2$. Obere Grenze minus untere.
+@tiles tail :: $J_2$ · $-c$ bis $0$ :: $\frac{0-(-c)}{c^2}=\frac1c$ | keep :: $J_3$ · $0$ bis $c$ :: $\frac{c-0}{c^2}=\frac1c$
 !$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\left(\frac1c+\frac1c\right)=\frac{2}{\pi c}$$
 ##### 5. bₙ einsetzen und die Summe freistellen
-Setze $b_n$ ein und ziehe den konstanten Faktor aus der Summe.
-$$\frac{4}{\pi^2c^2}\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}$$
-Multipliziere mit $\pi^2c^2/4$.
+$b_n$ quadrieren. Den konstanten Faktor vor die Summe ziehen.
+$$\class{pair-5}{\frac{4}{\pi^2c^2}}\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}$$
+Mit dem Kehrwert $\class{pair-5}{\pi^2c^2/4}$ multiplizieren.
 !$$\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}\cdot\frac{\pi^2c^2}{4}=\frac{\pi c}{2}$$
 
 #### Teil 4 – Grenzwert mit L’Hospital
 ##### 1. Auf 0/0 prüfen
-Halte $n$ fest. Im Quotienten $(1-\cos(nc))/c$ gehen Zähler und Nenner für $c\to0^+$ gegen null.
-##### 2. Zähler und Nenner getrennt ableiten
-Nach $c$ ableiten. Der Zähler ergibt $n\sin(nc)$ und der Nenner $1$.
+$n$ bleibt fest. Für $c\to0^+$ gilt:
+@tiles pair-7 :: Zähler :: $1-\cos(nc)\to0$ | pair-5 :: Nenner :: $c\to0$
+##### 2. Getrennt nach c ableiten
+@tiles pair-7 :: Zähler :: $(1-\cos(nc))'=n\sin(nc)$ | pair-5 :: Nenner :: $(c)'=1$
 ##### 3. Grenzwert ausrechnen
 !$$\lim_{c\to0^+}b_n=\frac{2}{\pi n}\lim_{c\to0^+}n\sin(nc)=0$$
+@endquick
 
 @details Ausführliche Erklärung anzeigen
 Wir lösen diese vier Fragen nacheinander. Das Ergebnis aus Teil 1 brauchen wir für alle weiteren Teile.

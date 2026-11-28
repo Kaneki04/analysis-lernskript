@@ -151,6 +151,8 @@ function renderPage(raw,tpl,math,{footer='Analysis · Lernskript zur Prüfungsvo
 const inline=s=>s.split(/(\$[^$]+\$)/g).map(y=>y.startsWith('$')&&y.endsWith('$')?math(y.slice(1,-1)):esc(y)).join('');
 const chapters=[];
 let html='',n=0,section=false,sub=0,panel=false,table=null,details=false;
+let quickPart='', quickStep=false;
+const closeQuickPart=()=> (quickStep?'</div>':'')+(quickPart==='start'?'':'</div></section>');
 for(const line of raw.trim().split(/\r?\n/)){
 if(table){
 if(line==='@endtable'){
@@ -165,6 +167,32 @@ if(line.startsWith('@table ')){table={caption:line.slice(7),rows:[]};continue;}
 if(line==='@contents'){html+='{{CHAPTER_DIRECTORY}}';continue;}
 if(line.startsWith('# ')){html+='<h1>'+esc(line.slice(2))+'</h1>';continue;}
 if(line.startsWith('@subtitle ')){html+='<p class="subtitle">'+esc(line.slice(10))+'</p>';continue;}
+if(line==='@quick'){quickPart='start';html+='<div class="quick-solution">';continue;}
+if(line==='@endquick'){
+html+=closeQuickPart()+'</div>';
+quickPart='';quickStep=false;
+continue;
+}
+if(quickPart&&line.startsWith('#### ')){
+html+=closeQuickPart()+'<section class="quick-part"><h4>'+esc(line.slice(5))+'</h4><div class="quick-grid">';
+quickPart='part';quickStep=false;
+continue;
+}
+if(quickPart&&line.startsWith('##### ')){
+if(quickStep)html+='</div>';
+quickStep=true;
+html+='<div class="quick-step"><h5>'+esc(line.slice(6))+'</h5>';
+continue;
+}
+if(quickPart&&line.startsWith('@tiles ')){
+const tiles=line.slice(7).split(' | ').map(item=>{
+const [tone,label,value]=item.split(' :: ');
+if(!/^(plain|tail|keep|pair-[567])$/.test(tone)||!label||!value)throw Error('Malformed quick solution tile');
+return '<div class="quick-tile '+tone+'"><dt>'+inline(label)+'</dt><dd>'+inline(value)+'</dd></div>';
+});
+html+='<dl class="quick-tiles">'+tiles.join('')+'</dl>';
+continue;
+}
 if(line.startsWith('@details ')){
 if(details)throw Error('Nested details');
 details=true;
@@ -195,6 +223,7 @@ if(/^!?\$\$/.test(line)){if(!line.endsWith('$$'))throw Error('Math delimiter');c
 if(line.trim())html+='<p'+(!section?' class="study-intro"':'')+'>'+inline(line)+'</p>';
 }
 if(table)throw Error('Unclosed study table');
+if(quickPart)throw Error('Unclosed quick solution');
 if(details)throw Error('Unclosed details');
 if(panel)throw Error('Unclosed panel');if(section)html+='</section>';html+='<p class="footer">'+esc(footer)+'</p>';
 return tpl.replace('{{NAV}}',()=>chapters.map(chapterLink).join('')).replace('{{CONTENT}}',()=>html.replace('{{CHAPTER_DIRECTORY}}',()=>renderStudyContents(chapters)));

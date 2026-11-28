@@ -400,8 +400,181 @@ Binomische Potenzen ausmultiplizieren, Exponenten beim Multiplizieren addieren, 
 ## Aufgabe 6 – Fourier-Reihe und Satz von Parseval
 ### Aufgabenstellung (6 Punkte)
 „Man entwickele f(x,c) in einer Fourier-Reihe. Wie sehen die F-Koeffizienten für kleine c aus? Man berechne die Reihe der quadrierten F-Koeffizienten mit dem Satz von Parseval! Man berechne mit der Regel von L'Hospital die F-Koeffizienten für c=0.“
+Wir lösen diese vier Fragen nacheinander. Das Ergebnis aus Teil 1 brauchen wir für alle weiteren Teile.
+@visual fourier-roadmap
+### Zuerst: Was ist überhaupt eine Fourier-Reihe?
+Bei Taylor bauen wir eine Funktion aus Potenzen von x. Bei Fourier bauen wir eine periodische Funktion aus einfachen Wellen (Sinus und Kosinus) zusammen. Selbst eine Funktion mit Sprüngen lässt sich so darstellen.
+$$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos(nx)+b_n\sin(nx))$$
+Was bedeutet die Summe? Setze n = 1, 2, 3, … ein. Jede Zahl n erzeugt eine Welle mit einer anderen Frequenz.
+$$f(x)\sim\frac{a_0}{2}+a_1\cos(x)+b_1\sin(x)$$
+$$+a_2\cos(2x)+b_2\sin(2x)+\cdots$$
+@visual fourier-waves
+a₀/2 ist der Mittelwert, aₙ ist der Faktor vor dem Kosinus und bₙ der Faktor vor dem Sinus. Die Integrale bestimmen, wie viel von jeder Welle in der ursprünglichen Funktion steckt. Beispiel E-Gitarre: Ein Ton besteht aus einer Grundfrequenz und Obertönen. Fourier macht diese Anteile sichtbar.
+### Teil 1 von 4 – Fourier-Koeffizienten und Fourier-Reihe
+#### 1. Die gegebene Funktion verstehen
+Das hier ist die Funktion aus der Klausur. Sie hat vier Abschnitte. x ist die Variable, c ist ein vorgegebener positiver Parameter, der die Breite und Höhe bestimmt.
 $$0<c\le\pi$$
 @visual fourier-original
+Beispiel: Wenn c = 1 ist, hat der linke Abschnitt die Höhe −1 und der rechte +1. Wenn c = 0,5 ist, haben die Abschnitte die Höhen −2 und +2. Beim Integrieren nach x bleibt c konstant.
+#### 2. Die drei allgemeinen Formeln
+Wir müssen die drei Koeffizienten der Fourier-Reihe bestimmen.
+$$a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\,dx$$
+$$a_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos(nx)\,dx$$
+$$b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin(nx)\,dx$$
+Woher kommt f(x,c) statt f(x)? f(x) ist nur die allgemeine Schreibweise in der Formel. In unserer Aufgabe heißt die gegebene Funktion f(x,c). Wir setzen sie ein; c ist keine neu eingeführte Variable.
+#### 3. Symmetrie prüfen, bevor wir integrieren
+@visual fourier-parity
+Unsere Funktion ist ungerade bis auf einzelne Randpunkte, die beim Integrieren keine Rolle spielen. Für jeden Punkt rechts von 0 gibt es links den entgegengesetzten Wert.
+$$f(-x,c)=-f(x,c)$$
+Warum ist a₀ null? Die negative und die positive Fläche sind gleich groß und heben sich auf.
+$$a_0=\frac{1}{\pi}(-1+1)=0$$
+Warum ist aₙ null? Kosinus ist gerade, unsere Funktion ungerade. Ihr Produkt ist ungerade. Das Integral über [−π,π] ist daher null.
+!$$a_0=0,\qquad a_n=0$$
+Damit bleiben in der Fourier-Reihe nur noch die Sinuswellen übrig. Wir brauchen nur bₙ.
+#### 4. bₙ: Die Integralgrenzen aufteilen
+$$b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x,c)\sin(nx)\,dx$$
+Warum teilen wir das Integral auf? f(x,c) hat nicht überall den gleichen Wert. Wir können in jedem der vier Intervalle den passenden Wert einsetzen.
+@visual fourier-split
+Zuerst schreiben wir wirklich alle vier Integrale hin. Der Faktor 1/π gilt für die gesamte Summe.
+$$I_1=\int_{-\pi}^{-c}0\,dx=0$$
+$$I_2=\int_{-c}^{0}-\frac{1}{c}\sin(nx)\,dx$$
+$$I_3=\int_{0}^{c}\frac{1}{c}\sin(nx)\,dx$$
+$$I_4=\int_{c}^{\pi}0\,dx=0$$
+$$b_n=\frac{1}{\pi}(I_1+I_2+I_3+I_4)$$
+Die erste und die letzte Fläche sind null. Deshalb bleiben genau diese zwei Integrale:
+$$b_n=\frac{1}{\pi}(I_2+I_3)$$
+@visual fourier-symmetry-product
+Warum dürfen wir mit 2 multiplizieren? Links wechseln sowohl f als auch sin ihr Vorzeichen. Minus mal minus ergibt plus. Allgemein ist das Produkt zweier ungerader Funktionen gerade, also sind die Integrale auf beiden Seiten gleich (auch wenn die Welle innerhalb eines Abschnitts ihr Vorzeichen wechselt).
+$$I_2=I_3$$
+$$b_n=\frac{1}{\pi}\cdot2\int_0^c\frac{1}{c}\sin(nx)\,dx$$
+c ist beim Integrieren nach x konstant. Wir ziehen 1/c vor das Integral.
+$$b_n=\frac{2}{\pi c}\int_0^c\sin(nx)\,dx$$
+#### 5. bₙ: Integrieren und Grenzen einsetzen
+Die Stammfunktion von sin(x) ist −cos(x). Bei sin(nx) müssen wir zusätzlich durch n teilen.
+$$\int\sin(nx)\,dx=-\frac{\cos(nx)}{n}+C$$
+Warum durch n? Zur Kontrolle leiten wir die Stammfunktion ab: Die Kettenregel erzeugt den Faktor n, der sich mit dem Nenner kürzt. So bleibt wieder sin(nx).
+$$\frac{n\sin(nx)}{n}=\sin(nx)$$
+$$b_n=\frac{2}{\pi c}[-\frac{\cos(nx)}{n}]_0^c$$
+Wie immer: obere Grenze minus untere Grenze. Nicht einfach beide Werte addieren!
+@visual fourier-bounds
+$$b_n=\frac{2}{\pi c}(-\frac{\cos(nc)}{n}-(-\frac{1}{n}))$$
+Minus minus wird plus. Beide Brüche haben denselben Nenner n.
+$$b_n=\frac{2}{\pi c}(-\frac{\cos(nc)}{n}+\frac{1}{n})$$
+$$b_n=\frac{2}{\pi c}\cdot\frac{1-\cos(nc)}{n}$$
+!$$b_n=\frac{2(1-\cos(nc))}{\pi cn}$$
+#### 6. Die Fourier-Reihe aufstellen
+Wir haben jetzt die drei gesuchten Koeffizienten. Setze sie in die allgemeine Formel ein. a₀ und aₙ fallen weg; bₙ steht vor sin(nx).
+$$f(x,c)\sim\frac{0}{2}+\sum_{n=1}^{\infty}(0\cos(nx)+b_n\sin(nx))$$
+$$f(x,c)\sim\sum_{n=1}^{\infty}b_n\sin(nx)$$
+!$$f(x,c)\sim\sum_{n=1}^{\infty}\frac{2(1-\cos(nc))}{\pi cn}\sin(nx)$$
+@visual fourier-explorer
+Bewege die Regler: Die berechneten Sinuswellen rekonstruieren genau die ursprüngliche Funktion, wenn wir immer mehr Terme verwenden (an Sprungstellen konvergieren sie gegen den Mittelwert der beiden Grenzwerte).
+### Teil 2 von 4 – Fourier-Koeffizienten für kleine c
+#### 1. Warum verwenden wir Taylor?
+Der Professor fragt, wie bₙ aussieht, wenn c sehr klein ist. Wir starten mit dem Ergebnis aus Teil 1.
+$$b_n=\frac{2(1-\cos(nc))}{\pi cn}$$
+Wir möchten den Kosinus durch einen einfachen algebraischen Ausdruck ersetzen. Die Taylor-Reihe des Kosinus um 0 kennen wir:
+$$\cos(z)=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\frac{z^6}{6!}+\cdots$$
+Wenn z nahe 0 liegt, werden seine höheren Potenzen sehr schnell klein. Zum Beispiel bei z = 0,1: z² = 0,01, z⁴ = 0,0001, z⁶ = 0,000001. Die Fakultäten im Nenner verkleinern die Terme zusätzlich.
+@visual fourier-taylor
+Die höheren Terme sind nicht null, aber für kleine z vernachlässigbar. Wir behalten 1 und den quadratischen Term, weil sich später die Einsen im Zähler gegenseitig aufheben.
+$$\cos(z)\approx1-\frac{z^2}{2}$$
+#### 2. Woher kommt z = nc? Warum setzen wir das ein?
+z steht nicht in der Aufgabe. Es ist nur ein Platzhalter für das, was im Kosinus steht. In unserer Formel steht cos(nc). Deshalb ersetzen wir jedes z durch nc.
+@visual fourier-substitution
+$$\cos(nc)\approx1-\frac{(nc)^2}{2}$$
+$$\cos(nc)\approx1-\frac{n^2c^2}{2}$$
+#### 3. In bₙ einsetzen und vereinfachen
+Wir ersetzen ausschließlich den Kosinus im ursprünglichen bₙ. Die übrigen Teile der Formel bleiben gleich.
+$$b_n\approx\frac{2(1-(1-\frac{n^2c^2}{2}))}{\pi cn}$$
+Die Klammer steht hinter einem Minus. Dadurch ändern sich beide Vorzeichen:
+$$b_n\approx\frac{2(1-1+\frac{n^2c^2}{2})}{\pi cn}$$
+1 − 1 ergibt null.
+$$b_n\approx\frac{2\cdot\frac{n^2c^2}{2}}{\pi cn}$$
+$$b_n\approx\frac{n^2c^2}{\pi cn}$$
+@visual fourier-cancel
+!$$b_n\approx\frac{nc}{\pi}$$
+Das ist eine Näherung, keine exakte Gleichheit. Sie gilt, wenn nc nahe null liegt (insbesondere bei festem n und c gegen 0). a₀ und aₙ bleiben null.
+### Teil 3 von 4 – Satz von Parseval
+#### 1. Was wollen wir berechnen und warum?
+Die Fourier-Koeffizienten geben die Anteile der Wellen an. Parseval verbindet die normierte Energie der ursprünglichen Funktion mit der Summe der quadrierten Fourier-Koeffizienten. Wir können eine komplizierte unendliche Summe ausrechnen, ohne unendlich viele Koeffizienten einzeln zu berechnen.
+@visual fourier-parseval-purpose
+Die allgemeine Formel lautet:
+$$\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)$$
+Wir wissen bereits a₀ = aₙ = 0. Deshalb fallen genau diese Terme weg.
+$$\frac{a_0^2}{2}=0,\qquad a_n^2=0$$
+Es bleibt die Summe der bₙ². In das Integral setzen wir unsere ursprüngliche Funktion f(x,c) ein. c ist der Parameter aus der Aufgabenstellung, nicht etwas Neues.
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x,c)^2\,dx$$
+#### 2. Warum quadrieren wir die Originalfunktion?
+Weil in der Parseval-Formel f² steht, nicht f. Wir gehen wieder zu den vier Abschnitten zurück und quadrieren jeden Funktionswert.
+@visual fourier-square
+Beide mittleren Abschnitte sind jetzt positiv, denn (−1/c)² = (+1/c)² = 1/c².
+#### 3. Woher kommen die zwei Integrale?
+Wie bei bₙ teilen wir nach den vier Intervallen auf. Diesmal steht aber f² im Integral, nicht f mal sin(nx).
+$$J_1=\int_{-\pi}^{-c}0\,dx=0$$
+$$J_2=\int_{-c}^{0}\frac{1}{c^2}\,dx$$
+$$J_3=\int_0^c\frac{1}{c^2}\,dx$$
+$$J_4=\int_c^\pi0\,dx=0$$
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}(J_1+J_2+J_3+J_4)$$
+@visual fourier-zero-intervals
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}(\int_{-c}^{0}\frac{1}{c^2}\,dx+\int_0^c\frac{1}{c^2}\,dx)$$
+#### 4. Beide Integrale einzeln ausrechnen
+Wir integrieren nach x. c bleibt konstant, deshalb wird 1/c² einfach mit x multipliziert.
+$$\int\frac{1}{c^2}\,dx=\frac{x}{c^2}+C$$
+Erste Integralhälfte (−c bis 0): obere Grenze 0 minus untere Grenze −c.
+$$J_2=[\frac{x}{c^2}]_{-c}^{0}$$
+$$J_2=\frac{0}{c^2}-\frac{-c}{c^2}=\frac{c}{c^2}=\frac{1}{c}$$
+Zweite Integralhälfte (0 bis c): obere Grenze c minus untere Grenze 0.
+$$J_3=[\frac{x}{c^2}]_0^c$$
+$$J_3=\frac{c}{c^2}-\frac{0}{c^2}=\frac{c}{c^2}=\frac{1}{c}$$
+Beide Werte wieder in die Summe einsetzen.
+$$\sum_{n=1}^{\infty}b_n^2=\frac{1}{\pi}(\frac{1}{c}+\frac{1}{c})$$
+!$$\sum_{n=1}^{\infty}b_n^2=\frac{2}{\pi c}$$
+Was haben wir erreicht? Wir kennen jetzt die Summe b₁² + b₂² + b₃² + …, ohne einen einzigen dieser Koeffizienten einzeln auszurechnen.
+#### 5. Den expliziten Koeffizienten einsetzen (letzter Schritt von Parseval)
+Wir kennen bₙ aus Teil 1. Setze dessen Formel an die Stelle von bₙ in der unendlichen Summe. Wichtig: Die ganze Formel wird quadriert.
+$$\sum_{n=1}^{\infty}(\frac{2(1-\cos(nc))}{\pi cn})^2=\frac{2}{\pi c}$$
+$$\sum_{n=1}^{\infty}\frac{4(1-\cos(nc))^2}{\pi^2c^2n^2}=\frac{2}{\pi c}$$
+Alles, was nicht von n abhängt, darf vor die Summe. n² und cos(nc) bleiben in der Summe.
+$$\frac{4}{\pi^2c^2}\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}$$
+Wir wollen die Summe allein haben. Dazu multiplizieren wir beide Seiten mit dem Kehrwert des Vorfaktors, also π²c²/4.
+$$\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{2}{\pi c}\cdot\frac{\pi^2c^2}{4}$$
+$$=\frac{2\pi^2c^2}{4\pi c}=\frac{\pi c}{2}$$
+!$$\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{\pi c}{2}$$
+Damit ist Parseval abgeschlossen. Eine unendliche Summe ist zu einem sehr einfachen Ausdruck geworden.
+### Teil 4 von 4 – L'Hospital für c = 0
+#### 1. Grenzwert bilden und auf 0/0 prüfen
+Die ursprüngliche Funktion ist bei c = 0 nicht definiert. Deshalb betrachten wir c → 0 von rechts, bei festem n (n ist eine Konstante).
+$$\lim_{c\to0^+}b_n=\lim_{c\to0^+}\frac{2(1-\cos(nc))}{\pi cn}$$
+Wir ziehen 2/(πn) vor den Grenzwert, weil diese Zahlen nicht von c abhängen.
+$$=\frac{2}{\pi n}\lim_{c\to0^+}\frac{1-\cos(nc)}{c}$$
+Direkt c = 0 einsetzen:
+$$\frac{1-\cos(n\cdot0)}{0}=\frac{1-1}{0}=\frac{0}{0}$$
+Damit können wir L'Hospital anwenden.
+#### 2. Zähler und Nenner getrennt ableiten
+@visual fourier-hospital
+Wir leiten nach c ab, nicht nach n! Im Zähler ist die Ableitung von 1 gleich 0, die von cos(nc) ist −n sin(nc). Das zusätzliche Minus vor cos macht daraus ein Plus.
+$$u'(c)=0-(-\sin(nc))\cdot n=n\sin(nc)$$
+$$v'(c)=1$$
+#### 3. Neue Ableitungen einsetzen und den Grenzwert berechnen
+$$\lim_{c\to0^+}b_n=\frac{2}{\pi n}\lim_{c\to0^+}\frac{n\sin(nc)}{1}$$
+Jetzt können wir c = 0 einsetzen, denn der Nenner ist nicht mehr null.
+$$=\frac{2}{\pi n}\cdot n\sin(n\cdot0)$$
+$$=\frac{2}{\pi n}\cdot n\cdot0=0$$
+!$$\lim_{c\to0^+}b_n=0$$
+Auch a₀ und aₙ bleiben null. Achtung: Jeder feste Koeffizient geht gegen null, aber die Summe aller Quadrate geht gegen unendlich, weil 2/(πc) gegen unendlich geht. Man darf Grenzwert und unendliche Summe hier nicht vertauschen.
+### Mein Prüfungsschema – die vier Ergebnisse
+1. Symmetrie prüfen, bₙ ausrechnen und Fourier-Reihe aufstellen.
+!$$a_0=a_n=0,\qquad b_n=\frac{2(1-\cos(nc))}{\pi cn}$$
+!$$f(x,c)\sim\sum_{n=1}^{\infty}b_n\sin(nx)$$
+2. Kleine c: Taylor für cos(nc), einsetzen und kürzen.
+!$$b_n\approx\frac{nc}{\pi}$$
+3. Parseval: Originalfunktion quadrieren, Integral nach Intervallen teilen, ausrechnen und bₙ einsetzen.
+!$$\sum_{n=1}^{\infty}b_n^2=\frac{2}{\pi c}$$
+!$$\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{\pi c}{2}$$
+4. L'Hospital: 0/0 prüfen, Zähler und Nenner nach c ableiten, einsetzen.
+!$$\lim_{c\to0^+}b_n=0$$
+### Formeln zum Wiederholen
 @formulas
 @rule Fourier-Reihe für Periode 2π
 $$f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos(nx)+b_n\sin(nx))$$
@@ -423,74 +596,4 @@ $$\frac1{\pi}\int_{-\pi}^{\pi}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n
 $$\lim_{c\to0}\frac{u(c)}{v(c)}=\lim_{c\to0}\frac{u'(c)}{v'(c)}$$
 Nur unter den Voraussetzungen der Regel anwenden.
 @endformulas
-### Was ist eine Fourier-Reihe und warum brauchen wir sie?
-Taylor beschreibt eine Funktion durch Potenzen von x. Fourier beschreibt eine periodische Funktion durch eine Summe von Sinus- und Kosinuswellen unterschiedlicher Frequenz. Die Koeffizienten geben an, wie stark die jeweilige Welle zur Funktion beiträgt. a₀/2 ist der Mittelwert, n ist die Nummer der Harmonischen. Anwendungen: Audio, Filter und Signalverarbeitung; eine Gitarrennote besteht aus einem Grundton und Obertönen.
-$$f(x)\sim\frac{a_0}{2}+a_1\cos(x)+b_1\sin(x)+a_2\cos(2x)+b_2\sin(2x)+\cdots$$
-### 1. Symmetrie erkennen – welche Koeffizienten sind null?
-Links von null ist die Funktion −1/c, rechts +1/c. Außerhalb von [−c,c] ist sie null. Sie ist daher ungerade bis auf einzelne Randpunkte, die das Integral nicht verändern. Das Integral von f ist null; f mal cos ist ebenfalls ungerade, weil cos gerade ist.
-!$$a_0=0,\qquad a_n=0$$
-Wir müssen nur bₙ berechnen. Sinus ist ungerade. Das Produkt f mal sin ist gerade, deshalb sind die beiden Integralhälften gleich.
-### 2. bₙ berechnen – Integral in vier Bereiche aufteilen
-$$b_n=\frac1{\pi}\int_{-\pi}^{\pi}f(x,c)\sin(nx)\,dx$$
-@visual fourier-split
-Die äußeren beiden Integrale sind null, weil die Funktion dort null ist. In den beiden mittleren Bereichen ersetzen wir f(x,c) durch ihren jeweiligen Wert.
-$$b_n=\frac1{\pi}(\int_{-c}^0-\frac1c\sin(nx)\,dx+\int_0^c\frac1c\sin(nx)\,dx)$$
-Die beiden Integrale sind gleich: f und sin wechseln beide das Vorzeichen. Wir nehmen deshalb das rechte Integral zweimal. c ist beim Integrieren nach x eine Konstante.
-$$b_n=\frac2{\pi c}\int_0^c\sin(nx)\,dx$$
-### 3. Integrieren und Grenzen einsetzen
-$$b_n=\frac2{\pi c}[-\frac{\cos(nx)}n]_0^c$$
-Warum durch n teilen? Die Ableitung von −cos(nx)/n ist sin(nx), da die innere Ableitung n den Nenner kürzt. Obere Grenze minus untere Grenze einsetzen:
-$$b_n=\frac2{\pi c}(-\frac{\cos(nc)}n-(-\frac{\cos(0)}n))$$
-$$b_n=\frac2{\pi c}(-\frac{\cos(nc)}n+\frac1n)$$
-!$$b_n=\frac{2(1-\cos(nc))}{\pi cn}$$
-### 4. Fourier-Reihe aufstellen
-Setze a₀ = aₙ = 0 und bₙ in die allgemeine Fourier-Reihe ein. Es bleiben ausschließlich Sinuswellen.
-!$$f(x,c)\sim\sum_{n=1}^{\infty}\frac{2(1-\cos(nc))}{\pi cn}\sin(nx)$$
-@visual fourier-explorer
-An den Sprungstellen konvergiert die Fourier-Reihe gegen den Mittelwert der beiden einseitigen Grenzwerte, nicht zwingend gegen den vorgegebenen Funktionswert.
-### 5. Fourier-Koeffizienten für kleine c – Taylor
-Die Frage ist, wie sich bₙ verhält, wenn c klein ist (bei festem n). Wir ersetzen den Kosinus durch seine Taylor-Näherung um null.
-$$\cos(z)=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\frac{z^6}{6!}+\cdots$$
-Warum dürfen wir höhere Potenzen weglassen? Für z = 0,1 ist z²/2 = 0,005, z⁴/24 ≈ 0,000004167 und z⁶/720 ≈ 0,00000000139. Die Terme sind nicht null, aber in der Nähe von null sehr klein. Wir behalten 1 und den quadratischen Term, weil sich die beiden Einsen im Zähler anschließend aufheben.
-$$\cos(z)\approx1-\frac{z^2}{2}$$
-@visual fourier-taylor
-Woher kommt z = nc? z ist nur ein Platzhalter für das Argument des Kosinus. In unserer Formel steht cos(nc), also ersetzen wir jedes z durch nc.
-$$z=nc\Rightarrow\cos(nc)\approx1-\frac{(nc)^2}{2}=1-\frac{n^2c^2}{2}$$
-$$b_n\approx\frac{2(1-(1-\frac{n^2c^2}{2}))}{\pi cn}$$
-$$b_n\approx\frac{2(1-1+\frac{n^2c^2}{2})}{\pi cn}=\frac{n^2c^2}{\pi cn}$$
-!$$b_n\approx\frac{nc}{\pi}$$
-Wichtig: Die Näherung gilt für nc nahe null, nicht automatisch für alle n bei kleinem c. a₀ und aₙ bleiben null.
-### 6. Satz von Parseval – warum brauchen wir ihn?
-Wir wollen die Summe der Quadrate aller Fourier-Koeffizienten bestimmen, ohne unendlich viele Summanden einzeln zu berechnen. Parseval verbindet das Integral des Quadrats der Originalfunktion mit der Summe der quadrierten Koeffizienten. Das ist die normierte Signalenergie.
-$$\frac1{\pi}\int_{-\pi}^{\pi}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)$$
-a₀ und aₙ sind null. f(x,c) ist unsere ursprüngliche Funktion; c wurde nicht neu eingeführt, sondern ist der bereits gegebene Parameter.
-$$\sum_{n=1}^{\infty}b_n^2=\frac1{\pi}\int_{-\pi}^{\pi}f(x,c)^2\,dx$$
-### 7. Originalfunktion quadrieren und Integral aufteilen
-@visual fourier-square
-Wie bei bₙ teilen wir das Integral nach den vier Intervallen auf. Diesmal quadrieren wir f, statt f mit sin(nx) zu multiplizieren. Die äußeren Intervalle sind null, die beiden inneren ergeben 1/c².
-$$\sum_{n=1}^{\infty}b_n^2=\frac1{\pi}(\int_{-c}^0\frac1{c^2}\,dx+\int_0^c\frac1{c^2}\,dx)$$
-c ist konstant, also lautet die Stammfunktion x/c².
-$$\int_{-c}^0\frac1{c^2}\,dx=[\frac{x}{c^2}]_{-c}^0=\frac0{c^2}-\frac{-c}{c^2}=\frac1c$$
-$$\int_0^c\frac1{c^2}\,dx=[\frac{x}{c^2}]_0^c=\frac{c}{c^2}-\frac0{c^2}=\frac1c$$
-$$\sum_{n=1}^{\infty}b_n^2=\frac1{\pi}(\frac1c+\frac1c)$$
-!$$\sum_{n=1}^{\infty}b_n^2=\frac2{\pi c}$$
-### 8. Expliziten Koeffizienten in die Summe einsetzen
-$$\sum_{n=1}^{\infty}(\frac{2(1-\cos(nc))}{\pi cn})^2=\frac2{\pi c}$$
-$$\frac4{\pi^2c^2}\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac2{\pi c}$$
-Alles, was nicht von n abhängt, darf vor die Summe. Multipliziere beide Seiten mit π²c²/4, um die Summe freizustellen.
-!$$\sum_{n=1}^{\infty}\frac{(1-\cos(nc))^2}{n^2}=\frac{\pi c}{2}$$
-### 9. Fourier-Koeffizienten für c = 0 – L'Hospital
-Die ursprüngliche Funktion ist für c = 0 nicht definiert. Gemeint ist deshalb der rechtsseitige Grenzwert bei festem n, weil c > 0 gilt. Zuerst die konstanten Faktoren aus dem Grenzwert ziehen.
-$$\lim_{c\to0^+}b_n=\frac2{\pi n}\lim_{c\to0^+}\frac{1-\cos(nc)}c$$
-Direktes Einsetzen führt zu 0/0. Wir leiten Zähler und Nenner getrennt nach c ab (n ist konstant). Die Kettenregel liefert im Zähler den Faktor n.
-$$(1-\cos(nc))'=n\sin(nc),\qquad (c)'=1$$
-$$\lim_{c\to0^+}b_n=\frac2{\pi n}\lim_{c\to0^+}\frac{n\sin(nc)}1$$
-$$=\frac2{\pi n}\cdot n\sin(0)=0$$
-!$$\lim_{c\to0^+}b_n=0$$
-Auch a₀ und aₙ bleiben null. Achtung: Jeder feste Koeffizient geht gegen null, aber die Summe ihrer Quadrate geht gegen unendlich (2/(πc)). Grenzwert und unendliche Summe dürfen hier nicht einfach vertauscht werden.
-### Mein Schema für die mündliche Prüfung
-Symmetrie prüfen → a₀ und aₙ streichen → bₙ durch Aufteilen des Integrals berechnen → Fourier-Reihe aufstellen → cos(nc) mit Taylor nähern → Parseval mit f² auswerten → bₙ² einsetzen → Grenzwert c → 0⁺ mit L'Hospital.
-!$$a_0=a_n=0,\qquad b_n=\frac{2(1-\cos(nc))}{\pi cn}$$
-!$$b_n\approx\frac{nc}{\pi},\qquad \sum_{n=1}^{\infty}b_n^2=\frac2{\pi c}$$
-!$$\lim_{c\to0^+}b_n=0$$
-@source Grundlage: analysis(4).pdf, Seiten 29–34, und unsere gemeinsame schrittweise Besprechung. Die zusätzliche komplexe Fourier-Notation aus dem PDF ist für diese reelle Lösung nicht erforderlich.
+@source Grundlage: analysis(4).pdf, Seiten 29–36, und unsere gemeinsame schrittweise Besprechung. Die komplexe Fourier-Notation aus dem PDF ist für diese reelle Lösung nicht erforderlich.

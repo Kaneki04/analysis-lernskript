@@ -674,3 +674,251 @@ Nur unter den Voraussetzungen der Regel anwenden.
 @endformulas
 @enddetails
 @source Grundlage: analysis(4).pdf, Seiten 29–36, und unsere gemeinsame schrittweise Besprechung. Die komplexe Fourier-Notation aus dem PDF ist für diese reelle Lösung nicht erforderlich.
+
+## Aufgabe 7 – Differentialgleichungen und Faltung
+### Aufgabenstellung (6 Punkte)
+„Man löse durch Faltung folgendes AWP zweiter Ordnung.“
+$$y''+y=t,\qquad y(0)=0,\qquad y'(0)=0$$
+### Kurzlösung – Rechenweg für die Prüfung
+@quick
+#### 1. Homogene Differentialgleichung und Hilfsfunktion
+##### Charakteristisches Polynom
+@formula g''+pg'+qg=0\Rightarrow\lambda^2+p\lambda+q=0
+$$g''+g=0$$
+$$\lambda^2+1=0$$
+!$$\lambda_1=i,\qquad\lambda_2=-i$$
+##### Allgemeine Lösung
+@formula g(t)=e^{\alpha t}(A\cos(\beta t)+B\sin(\beta t))
+@tiles plain :: Realteil :: 0 | pair-5 :: Imaginärteil :: 1
+$$g(t)=A\cos(t)+B\sin(t)$$
+##### Hilfsbedingungen einsetzen
+@formula g(0)=0,\qquad g'(0)=1
+$$g(0)=A=0$$
+$$g'(t)=-A\sin(t)+B\cos(t)$$
+$$g'(0)=B=1$$
+!$$g(t)=\sin(t)$$
+#### 2. Faltung aufstellen
+##### Störfunktion und Hilfsfunktion
+@formula y(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau
+@tiles pair-5 :: Störfunktion :: $f(\tau)=\tau$ | pair-6 :: Hilfsfunktion :: $g(t-\tau)=\sin(t-\tau)$
+!$$y(t)=\int_0^t\tau\sin(t-\tau)\,d\tau$$
+#### 3. Substitution
+##### Variable und Grenzen ändern
+$$u=t-\tau,\quad \tau=t-u,\quad d\tau=-du$$
+@tiles pair-5 :: Untere Grenze :: $\tau=0\Rightarrow u=t$ | pair-6 :: Obere Grenze :: $\tau=t\Rightarrow u=0$
+$$y(t)=-\int_t^0(t-u)\sin(u)\,du$$
+$$y(t)=\int_0^t(t-u)\sin(u)\,du$$
+!$$y(t)=t\int_0^t\sin(u)\,du-\int_0^tu\sin(u)\,du$$
+#### 4. Beide Integrale berechnen
+##### Erstes Integral
+@formula \int\sin(u)\,du=-\cos(u)+C
+$$I_1=t[-\cos(u)]_0^t$$
+!$$I_1=t-t\cos(t)$$
+##### Zweites Integral – partielle Integration
+@formula \int a\,db=ab-\int b\,da
+@tiles pair-5 :: a und da :: $a=u,\quad da=du$ | pair-6 :: db und b :: $db=\sin(u)\,du,\quad b=-\cos(u)$
+$$I_2=[-u\cos(u)+\sin(u)]_0^t$$
+!$$I_2=-t\cos(t)+\sin(t)$$
+#### 5. Ergebnis und Probe
+##### Zusammenfassen
+$$y(t)=I_1-I_2$$
+$$y(t)=t-t\cos(t)+t\cos(t)-\sin(t)$$
+!$$y(t)=t-\sin(t)$$
+##### Probe
+$$y'(t)=1-\cos(t),\quad y''(t)=\sin(t)$$
+$$y''+y=t,\quad y(0)=0,\quad y'(0)=0$$
+@endquick
+@details Ausführliche Erklärung anzeigen – vom Polynom bis zur Faltung
+### Was suchen wir eigentlich?
+Bei einer normalen Gleichung suchen wir eine Zahl. Bei einer Differentialgleichung suchen wir eine ganze Funktion y(t). Sie muss alle drei Bedingungen der Aufgabenstellung erfüllen.
+@visual dgl-task
+Die Aufgabe verlangt ausdrücklich die Lösung durch Faltung. Wir berechnen zuerst eine Hilfsfunktion g und verwenden sie anschließend, um die eigentliche Lösung y zu finden.
+@visual dgl-roadmap
+### Teil 1 – Die Hilfsfunktion g(t) bestimmen
+#### 1. Homogene Differentialgleichung aufstellen
+$$y''+y=t$$
+Die rechte Seite ist die Störfunktion f(t) = t. Weil sie nicht identisch null ist, heißt die Differentialgleichung inhomogen. Für die Faltung setzen wir die rechte Seite auf null und schreiben g statt y.
+@visual dgl-homogeneous
+!$$g''+g=0$$
+#### 2. Charakteristisches Polynom aufstellen
+Wir suchen zunächst eine Lösung der Form g(t) = e hoch λt. Warum? Beim Ableiten einer Exponentialfunktion erhalten wir wieder dieselbe Funktion, nur mit einem zusätzlichen Faktor λ.
+$$g(t)=e^{\lambda t}$$
+$$g'(t)=\lambda e^{\lambda t}$$
+$$g''(t)=\lambda^2e^{\lambda t}$$
+Setzen wir g und g'' in die homogene Gleichung ein, ergibt sich:
+$$\lambda^2e^{\lambda t}+e^{\lambda t}=0$$
+$$e^{\lambda t}(\lambda^2+1)=0$$
+Die Exponentialfunktion ist niemals null. Wir können durch sie teilen. Deshalb ersetzen wir bei dieser Methode g'' durch λ², g' durch λ und g durch 1.
+@visual dgl-polynomial
+!$$\lambda^2+1=0$$
+Das ist das charakteristische Polynom. Seine Nullstellen nennt man hier charakteristische Wurzeln bzw. Eigenwerte.
+#### 3. Eigenwerte berechnen – warum komplex?
+$$\lambda^2=-1$$
+Keine reelle Zahl ergibt beim Quadrieren −1: 1² = 1 und (−1)² = 1. Deshalb benötigen wir die imaginäre Einheit i.
+$$i^2=-1$$
+$$\lambda=\pm\sqrt{-1}$$
+!$$\lambda_1=i,\quad \lambda_2=-i$$
+@visual dgl-roots
+Allgemeine Regel: Eine negative Zahl unter der Quadratwurzel führt zu einer imaginären Komponente. Zum Beispiel ergeben die Wurzeln von −4 die Zahlen +2i und −2i.
+#### 4. Die passende Lösungsformel auswählen
+Für eine normierte homogene lineare DGL zweiter Ordnung mit konstanten reellen Koeffizienten gibt es drei Fälle. Wir wählen die Formel anhand der Nullstellen, nicht anhand der Störfunktion.
+@visual dgl-cases
+Beispiel 1: Zwei verschiedene reelle Nullstellen.
+$$g''-5g'+6g=0$$
+$$\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)=0$$
+$$\lambda_1=2,\quad \lambda_2=3$$
+!$$g(t)=Ae^{2t}+Be^{3t}$$
+Beispiel 2: Eine doppelte reelle Nullstelle.
+$$g''-4g'+4g=0$$
+$$\lambda^2-4\lambda+4=(\lambda-2)^2=0$$
+$$\lambda_1=\lambda_2=2$$
+!$$g(t)=(A+Bt)e^{2t}$$
+Warum das zusätzliche t? Ohne t würden beide Terme dieselbe Funktion e hoch 2t enthalten. Wir brauchen zwei linear unabhängige Lösungen, damit wir zwei Anfangsbedingungen erfüllen können.
+Beispiel 3: Unsere Aufgabe mit komplexen Nullstellen. Wir schreiben die beiden Wurzeln in der Form α ± βi.
+$$\lambda_{1,2}=\alpha\pm\beta i$$
+$$\lambda_{1,2}=0\pm1i$$
+@visual dgl-complex
+$$g(t)=e^{0t}(A\cos(1t)+B\sin(1t))$$
+e hoch 0 ist 1. Deshalb fällt der Exponentialfaktor weg.
+!$$g(t)=A\cos(t)+B\sin(t)$$
+#### 5. Woher kommen g(0) = 0 und g'(0) = 1?
+Die beiden Werte stehen nicht in der Aufgabenstellung. Sie gehören zur Methode der Faltung, wenn der Koeffizient vor y'' gleich 1 ist. Wir dürfen sie nicht mit den ursprünglichen Anfangsbedingungen für y verwechseln.
+@visual dgl-conditions
+Für die Prüfung reicht es, diese Hilfsbedingungen zu kennen. Der Grund: Beim zweimaligen Ableiten der Faltung entsteht ein Randterm f(t) mal g'(0). Damit dieser genau f(t) ergibt, brauchen wir g'(0) = 1. g(0) = 0 verhindert einen zusätzlichen Randterm in der ersten Ableitung.
+Zur Vertiefung: Für unsere Gleichung ergibt die Leibniz-Regel mit g(0) = 0:
+$$y'(t)=\int_0^t f(\tau)g'(t-\tau)\,d\tau$$
+$$y''(t)=f(t)g'(0)+\int_0^t f(\tau)g''(t-\tau)\,d\tau$$
+Da g'' = −g und g'(0) = 1, folgt:
+$$y''(t)=f(t)-y(t)$$
+$$y''(t)+y(t)=f(t)$$
+Genau die ursprüngliche DGL! Die Integrale von 0 bis 0 verschwinden außerdem, sodass y(0) = y'(0) = 0 gilt. Bei nichtverschwindenden Anfangswerten für y benötigt man zusätzlich eine homogene Lösung.
+#### 6. A bestimmen
+$$g(t)=A\cos(t)+B\sin(t)$$
+Wir setzen t = 0 ein, weil die erste Hilfsbedingung g(0) = 0 lautet.
+$$g(0)=A\cos(0)+B\sin(0)$$
+$$g(0)=A\cdot1+B\cdot0=A$$
+!$$A=0$$
+#### 7. B bestimmen
+Die zweite Hilfsbedingung lautet g'(0) = 1. Wir müssen also zuerst g ableiten und erst dann t = 0 einsetzen.
+$$g'(t)=-A\sin(t)+B\cos(t)$$
+$$g'(0)=-A\cdot0+B\cdot1=B$$
+!$$B=1$$
+Setze A = 0 und B = 1 in die ursprüngliche allgemeine Lösung ein.
+$$g(t)=0\cdot\cos(t)+1\cdot\sin(t)$$
+!$$g(t)=\sin(t)$$
+Jetzt haben wir die Hilfsfunktion, aber noch nicht die gesuchte Funktion y(t).
+### Teil 2 – Faltung aufstellen
+#### 1. Die allgemeine Formel
+Für unser Anfangswertproblem mit y(0) = y'(0) = 0 lautet die Faltung:
+$$y(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau$$
+Die beiden Funktionen sind f(t) = t (gegeben) und g(t) = sin(t) (gerade berechnet).
+@visual dgl-functions
+#### 2. Woher kommt τ und warum t − τ?
+τ (Tau) ist einfach die Integrationsvariable. Wir verwenden einen anderen Buchstaben, weil t schon die obere Integrationsgrenze ist. Während wir integrieren, ist t fest. τ läuft von 0 bis t. t − τ ist der zeitliche Abstand zwischen dem Zeitpunkt τ der Störung und dem Zeitpunkt t, an dem wir die Antwort betrachten.
+@visual dgl-tau
+#### 3. Beide Funktionen einsetzen
+In f(t) ersetzen wir t durch τ. In g(t) ersetzen wir das Argument t durch t − τ.
+$$f(\tau)=\tau$$
+$$g(t-\tau)=\sin(t-\tau)$$
+!$$y(t)=\int_0^t\tau\sin(t-\tau)\,d\tau$$
+Die DGL ist damit zu einem Integrationsproblem geworden.
+### Teil 3 – Substitution
+#### 1. Warum substituieren wir?
+Der Ausdruck t − τ im Sinus macht die Integration unübersichtlich. Wir ersetzen ihn durch u, damit im Sinus nur noch u steht.
+$$u=t-\tau$$
+Wir müssen aber auch τ selbst ersetzen. Dazu stellen wir die Gleichung nach τ um.
+$$\tau=t-u$$
+#### 2. Differential ändern
+Wir leiten u nach τ ab. t ist dabei konstant, also ist seine Ableitung null.
+$$\frac{du}{d\tau}=0-1=-1$$
+$$du=-d\tau$$
+!$$d\tau=-du$$
+#### 3. Integrationsgrenzen ändern
+Wenn wir die Integrationsvariable von τ zu u ändern, müssen wir auch die beiden Grenzen umrechnen. Setze die alte Grenze in u = t − τ ein.
+@visual dgl-limits
+$$\tau=0\Rightarrow u=t-0=t$$
+$$\tau=t\Rightarrow u=t-t=0$$
+#### 4. Alles in die neue Variable umwandeln
+@visual dgl-substitution
+$$y(t)=\int_t^0(t-u)\sin(u)(-du)$$
+$$y(t)=-\int_t^0(t-u)\sin(u)\,du$$
+Ein Minus vor dem Integral kann durch Vertauschen der Integrationsgrenzen entfernt werden. Allgemein:
+$$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
+!$$y(t)=\int_0^t(t-u)\sin(u)\,du$$
+#### 5. Zwei einfache Integrale daraus machen
+Klammer ausmultiplizieren:
+$$(t-u)\sin(u)=t\sin(u)-u\sin(u)$$
+$$y(t)=\int_0^t t\sin(u)\,du-\int_0^t u\sin(u)\,du$$
+t ist beim Integrieren nach u konstant. Ziehe t vor das erste Integral.
+$$I_1=t\int_0^t\sin(u)\,du$$
+$$I_2=\int_0^t u\sin(u)\,du$$
+!$$y(t)=I_1-I_2$$
+### Teil 4 – Beide Integrale einzeln berechnen
+#### 1. Erstes Integral I₁
+Die Stammfunktion von sin(u) ist −cos(u).
+$$I_1=t[-\cos(u)]_0^t$$
+Setze zuerst die obere Grenze t ein und ziehe dann den Wert an der unteren Grenze 0 ab.
+$$I_1=t(-\cos(t)-(-\cos(0)))$$
+$$I_1=t(-\cos(t)+1)$$
+!$$I_1=t-t\cos(t)$$
+#### 2. Zweites Integral I₂ – partielle Integration
+$$I_2=\int_0^t u\sin(u)\,du$$
+Hier haben wir ein Produkt aus u und sin(u). Wir verwenden partielle Integration. Wir wählen a = u, weil seine Ableitung 1 ist und das verbleibende Integral einfacher wird.
+$$\int a\,db=ab-\int b\,da$$
+@visual dgl-parts
+$$a=u,\qquad da=du$$
+$$db=\sin(u)\,du,\qquad b=-\cos(u)$$
+Wir berechnen zunächst die Stammfunktion ohne Grenzen, damit wir die Formel übersichtlich einsetzen können.
+$$\int u\sin(u)\,du=u(-\cos(u))-\int(-\cos(u))\,du$$
+$$=-u\cos(u)+\int\cos(u)\,du$$
+$$=-u\cos(u)+\sin(u)+C$$
+Jetzt obere Grenze minus untere Grenze.
+$$I_2=[-u\cos(u)+\sin(u)]_0^t$$
+$$I_2=(-t\cos(t)+\sin(t))-(-0\cos(0)+\sin(0))$$
+!$$I_2=-t\cos(t)+\sin(t)$$
+### Teil 5 – Ergebnis und Probe
+#### 1. Ergebnisse zusammenführen
+Wir hatten y(t) = I₁ − I₂. Setze beide Ergebnisse ein.
+$$y(t)=(t-t\cos(t))-(-t\cos(t)+\sin(t))$$
+Minus vor der zweiten Klammer ändert beide Vorzeichen.
+$$y(t)=t-t\cos(t)+t\cos(t)-\sin(t)$$
+@visual dgl-cancel
+!$$y(t)=t-\sin(t)$$
+#### 2. Probe: Erfüllt die Lösung wirklich alle drei Bedingungen?
+Leite y zweimal ab.
+$$y'(t)=1-\cos(t)$$
+$$y''(t)=\sin(t)$$
+Setze y und y'' in die ursprüngliche Gleichung ein.
+$$y''+y=\sin(t)+t-\sin(t)=t$$
+Prüfe beide Anfangsbedingungen:
+$$y(0)=0-\sin(0)=0$$
+$$y'(0)=1-\cos(0)=0$$
+@visual dgl-check
+Alle drei Bedingungen sind erfüllt. Die Aufgabe ist vollständig gelöst.
+### Prüfungsschema
+Homogene DGL → charakteristisches Polynom → Eigenwerte → passende Lösungsformel → g(0) = 0 und g'(0) = 1 → Faltung → Substitution mit neuen Grenzen → partielle Integration → Probe.
+@formulas
+@rule Charakteristisches Polynom (normierte DGL zweiter Ordnung)
+$$g''+pg'+qg=0\Rightarrow\lambda^2+p\lambda+q=0$$
+@rule Zwei verschiedene reelle Nullstellen
+$$g(t)=Ae^{\lambda_1t}+Be^{\lambda_2t}$$
+@rule Doppelte reelle Nullstelle
+$$g(t)=(A+Bt)e^{\lambda t}$$
+@rule Komplexe Nullstellen
+$$\lambda_{1,2}=\alpha\pm\beta i$$
+$$g(t)=e^{\alpha t}(A\cos(\beta t)+B\sin(\beta t))$$
+@rule Hilfsbedingungen und Faltung
+$$g(0)=0,\qquad g'(0)=1$$
+$$y(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau$$
+Für normierte lineare DGL zweiter Ordnung mit konstanten Koeffizienten und homogenen Anfangsbedingungen; g löst die homogene DGL.
+@rule Substitution und vertauschte Grenzen
+$$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
+@rule Partielle Integration
+$$\int a\,db=ab-\int b\,da$$
+@rule Stammfunktionen
+$$\int\sin(u)\,du=-\cos(u)+C$$
+$$\int\cos(u)\,du=\sin(u)+C$$
+$$[F(u)]_a^b=F(b)-F(a)$$
+@endformulas
+@enddetails
+@source Grundlage: analysis(4).pdf, Seiten 37–41, und unsere gemeinsame Besprechung. Die Herleitung der Hilfsbedingungen mit der Leibniz-Regel und die zusätzlichen Nullstellen-Beispiele ergänzen den Rechenweg.

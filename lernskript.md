@@ -683,9 +683,20 @@ $$y''+y=t,\qquad y(0)=0,\qquad y'(0)=0$$
 @quick
 #### 1. Homogene Differentialgleichung und Hilfsfunktion
 ##### Charakteristisches Polynom
-@formula g''+pg'+qg=0\Rightarrow\lambda^2+p\lambda+q=0
+Jede Ableitung liefert eine Potenz von $\lambda$. Die Zahl vor dem Term bleibt als Faktor stehen.
+@table Term für Term umschreiben
+Term in der DGL | Beitrag zum Polynom
+$a y''$ (zweite Ableitung) | $a\lambda^2$
+$b y'$ (erste Ableitung) | $b\lambda$
+$c y$ (ohne Ableitung) | $c\lambda^0=c$
+@endtable
+Die Regel gilt für konstante Koeffizienten. Ohne sichtbare Zahl ist der Faktor $1$. Fehlt der ganze Term, ist sein Beitrag $0$.
+@formula ay''+by'+cy=0\quad\Rightarrow\quad a\lambda^2+b\lambda+c=0
+Eine alleinstehende Zahl wie $7$ oder ein Term wie $t$ ist Teil der Störfunktion. Für das Polynom setzen wir die rechte Seite auf $0$. Steht die Zahl links, bringen wir sie zuerst nach rechts.
+$$2y''-3y'+4y=7\quad\Rightarrow\quad 2\lambda^2-3\lambda+4=0$$
+In dieser Aufgabe wird aus $y''+y=t$ die Hilfsgleichung $g''+g=0$. Es gibt kein $g'$, und vor $g''$ und $g$ steht jeweils eine $1$.
 $$g''+g=0$$
-$$\lambda^2+1=0$$
+$$\lambda^2+0\lambda+1=\lambda^2+1=0$$
 !$$\lambda_1=i,\qquad\lambda_2=-i$$
 ##### Allgemeine Lösung
 @formula g(t)=e^{\alpha t}(A\cos(\beta t)+B\sin(\beta t))

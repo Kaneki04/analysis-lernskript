@@ -696,6 +696,10 @@ Hier gilt $g''+g=0$. Ohne $g'$ bleibt $\lambda^2+1=0$.
 @tiles keep :: Komplexes Paar $\class{pair-5}{\alpha}\pm\class{pair-6}{\beta}i$ :: $\begin{gathered}g(t)=e^{\class{pair-5}{\alpha}t}\bigl(A\cos(\class{pair-6}{\beta}t)+B\sin(\class{pair-6}{\beta}t)\bigr)\\ 2\pm3i:\quad \class{pair-5}{\alpha=2},\ \class{pair-6}{\beta=3}\\ e^{\class{pair-5}{2}t}\bigl(A\cos(\class{pair-6}{3}t)+B\sin(\class{pair-6}{3}t)\bigr)\end{gathered}$
 $\alpha$ ist der Realteil, $\beta$ die Zahl vor $i$.
 $$\begin{gathered}\text{Hier: }\lambda=\pm i\ \Rightarrow\ \alpha=0,\ \beta=1\\g(t)=\underbrace{e^{0t}}_{1}\bigl(A\cos(t)+B\sin(t)\bigr)\end{gathered}$$
+##### Startwerte der Hilfsfunktion
+@formula a\,y''+b\,y'+c\,y=f(t)\ \Rightarrow\ g(0)=0,\quad a\,g'(0)=1
+@tiles pair-5 :: $y''+4y=t$ :: $a=1\ \Rightarrow\ g'(0)=1$ | pair-6 :: $2y''+8y=t$ :: $a=2\ \Rightarrow\ g'(0)=\frac12$
+$g(0)=0$ in beiden Fällen. Nach dem Teilen der gesamten DGL durch $a$ gilt $g'(0)=1$.
 ##### Hilfsbedingungen einsetzen
 @formula g(0)=0,\qquad g'(0)=1
 $$g(0)=A=0$$

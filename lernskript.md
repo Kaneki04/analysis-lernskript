@@ -874,7 +874,7 @@ $$I_1=t(-\cos(t)+1)$$
 #### 2. Zweites Integral I₂ – partielle Integration
 Wir nennen die Integrationsvariable hier $x$. So bleibt $u$ der Name des ersten Faktors in der Formel.
 $$I_2=\int_0^t x\sin(x)\,dx$$
-$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
+$$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
 @visual dgl-parts
 Wähle $u(x)=x$, weil seine Ableitung $1$ ist. Integriere $v'(x)=\sin(x)$, um $v(x)=-\cos(x)$ zu erhalten.
 Wir berechnen zunächst die Stammfunktion ohne Grenzen.

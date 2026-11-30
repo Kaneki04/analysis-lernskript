@@ -925,6 +925,7 @@ $$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
 @rule Partielle Integration
 $$\int a\,db=ab-\int b\,da$$
 @rule Stammfunktionen
+$$\int a\sin(bu)\,du=-\frac{a}{b}\cos(bu)+C\quad(b\ne0)$$
 $$\int\sin(u)\,du=-\cos(u)+C$$
 $$\int\cos(u)\,du=\sin(u)+C$$
 $$[F(u)]_a^b=F(b)-F(a)$$

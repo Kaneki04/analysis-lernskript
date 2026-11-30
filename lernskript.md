@@ -724,9 +724,10 @@ $$y(t)=\int_0^t(t-u)\sin(u)\,du$$
 $$I_1=t[-\cos(u)]_0^t$$
 !$$I_1=t-t\cos(t)$$
 ##### Zweites Integral – partielle Integration
-@formula \int a\,db=ab-\int b\,da
-@tiles pair-5 :: a und da :: $a=u,\quad da=du$ | pair-6 :: db und b :: $db=\sin(u)\,du,\quad b=-\cos(u)$
-$$I_2=[-u\cos(u)+\sin(u)]_0^t$$
+@formula \int u\,v'\,dx=uv-\int u'\,v\,dx
+$$I_2=\int_0^t x\sin(x)\,dx$$
+@tiles pair-5 :: $u$ ableiten :: $u(x)=x,\quad u'(x)=1$ | pair-6 :: $v'$ integrieren :: $v'(x)=\sin(x),\quad v(x)=-\cos(x)$
+$$I_2=[-x\cos(x)+\sin(x)]_0^t$$
 !$$I_2=-t\cos(t)+\sin(t)$$
 #### 5. Ergebnis und Probe
 ##### Zusammenfassen
@@ -871,18 +872,17 @@ $$I_1=t(-\cos(t)-(-\cos(0)))$$
 $$I_1=t(-\cos(t)+1)$$
 !$$I_1=t-t\cos(t)$$
 #### 2. Zweites Integral I₂ – partielle Integration
-$$I_2=\int_0^t u\sin(u)\,du$$
-Hier haben wir ein Produkt aus u und sin(u). Wir verwenden partielle Integration. Wir wählen a = u, weil seine Ableitung 1 ist und das verbleibende Integral einfacher wird.
-$$\int a\,db=ab-\int b\,da$$
+Wir nennen die Integrationsvariable hier $x$. So bleibt $u$ der Name des ersten Faktors in der Formel.
+$$I_2=\int_0^t x\sin(x)\,dx$$
+$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
 @visual dgl-parts
-$$a=u,\qquad da=du$$
-$$db=\sin(u)\,du,\qquad b=-\cos(u)$$
-Wir berechnen zunächst die Stammfunktion ohne Grenzen, damit wir die Formel übersichtlich einsetzen können.
-$$\int u\sin(u)\,du=u(-\cos(u))-\int(-\cos(u))\,du$$
-$$=-u\cos(u)+\int\cos(u)\,du$$
-$$=-u\cos(u)+\sin(u)+C$$
+Wähle $u(x)=x$, weil seine Ableitung $1$ ist. Integriere $v'(x)=\sin(x)$, um $v(x)=-\cos(x)$ zu erhalten.
+Wir berechnen zunächst die Stammfunktion ohne Grenzen.
+$$\int x\sin(x)\,dx=x(-\cos(x))-\int 1\cdot(-\cos(x))\,dx$$
+$$=-x\cos(x)+\int\cos(x)\,dx$$
+$$=-x\cos(x)+\sin(x)+C$$
 Jetzt obere Grenze minus untere Grenze.
-$$I_2=[-u\cos(u)+\sin(u)]_0^t$$
+$$I_2=[-x\cos(x)+\sin(x)]_0^t$$
 $$I_2=(-t\cos(t)+\sin(t))-(-0\cos(0)+\sin(0))$$
 !$$I_2=-t\cos(t)+\sin(t)$$
 ### Teil 5 – Ergebnis und Probe
@@ -924,7 +924,6 @@ Für normierte lineare DGL zweiter Ordnung mit konstanten Koeffizienten und homo
 $$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
 @rule Partielle Integration
 $$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
-$$\int a\,db=ab-\int b\,da$$
 @rule Stammfunktionen
 $$\int a\sin(bu)\,du=-\frac{a}{b}\cos(bu)+C\quad(b\ne0)$$
 $$\int\sin(u)\,du=-\cos(u)+C$$

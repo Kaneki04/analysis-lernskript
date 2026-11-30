@@ -923,6 +923,7 @@ Für normierte lineare DGL zweiter Ordnung mit konstanten Koeffizienten und homo
 @rule Substitution und vertauschte Grenzen
 $$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
 @rule Partielle Integration
+$$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
 $$\int a\,db=ab-\int b\,da$$
 @rule Stammfunktionen
 $$\int a\sin(bu)\,du=-\frac{a}{b}\cos(bu)+C\quad(b\ne0)$$

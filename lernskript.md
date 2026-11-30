@@ -925,6 +925,7 @@ $$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
 @rule Partielle Integration
 $$\int uv\,dx=u\cdot\int v\,dx-\int\left(u'\cdot\int v\,dx\right)dx$$
 @rule Stammfunktionen
+$$\int e^{ax}\,dx=\frac{e^{ax}}{a}+C\quad(a\ne0)$$
 $$\int a\sin(bu)\,du=-\frac{a}{b}\cos(bu)+C\quad(b\ne0)$$
 $$\int\sin(u)\,du=-\cos(u)+C$$
 $$\int\cos(u)\,du=\sin(u)+C$$

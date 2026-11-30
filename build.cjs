@@ -237,6 +237,7 @@ if(line.startsWith('## ')&&details)throw Error('Unclosed details');
 if(line.startsWith('## ')){if(section)html+='</section>';const id='kapitel-'+ ++n;sub=0;const title=line.slice(3);chapters.push({id,title});html+='<section id="'+id+'" class="chapter"><header class="chapter-head"><span class="eyebrow">PRÜFUNGSVORBEREITUNG</span><h2>'+esc(title)+'</h2></header>';section=true;continue;}
 if(line==='@formulas'){if(panel)throw Error('Nested panel');panel=true;html+='<section class="formula-panel" aria-labelledby="formeln-'+n+'"><h3 id="formeln-'+n+'">Allgemeine Formeln</h3><p class="panel-caption">Diese Formeln kennen und auf andere Aufgaben übertragen.</p>';continue;}
 if(line==='@endformulas'){if(!panel)throw Error('Unmatched panel');panel=false;html+='</section>';continue;}
+if(line.startsWith('@subgroup ')){html+='<h3 class="formula-subgroup">'+inline(line.slice(10))+'</h3>';continue;}
 if(line.startsWith('@rule ')){html+='<h4>'+inline(line.slice(6))+'</h4>';continue;}
 if(line.startsWith('### ')){
 const [,title,id]=line.slice(4).match(/^(.*?)(?: \{#([a-z][a-z0-9-]*)\})?$/);

@@ -907,8 +907,7 @@ Alle drei Bedingungen sind erfüllt. Die Aufgabe ist vollständig gelöst.
 ### Prüfungsschema
 Homogene DGL → charakteristisches Polynom → Eigenwerte → passende Lösungsformel → g(0) = 0 und g'(0) = 1 → Faltung → Substitution mit neuen Grenzen → partielle Integration → Probe.
 @formulas
-@rule Charakteristisches Polynom (normierte DGL zweiter Ordnung)
-$$g''+pg'+qg=0\Rightarrow\lambda^2+p\lambda+q=0$$
+@subgroup Core Formulas für Aufgabe 7
 @rule Zwei verschiedene reelle Nullstellen
 $$g(t)=Ae^{\lambda_1t}+Be^{\lambda_2t}$$
 @rule Doppelte reelle Nullstelle
@@ -916,6 +915,15 @@ $$g(t)=(A+Bt)e^{\lambda t}$$
 @rule Komplexe Nullstellen
 $$\lambda_{1,2}=\alpha\pm\beta i$$
 $$g(t)=e^{\alpha t}(A\cos(\beta t)+B\sin(\beta t))$$
+@rule Integral der Exponentialfunktion
+$$\int e^{ax}\,dx=\frac{e^{ax}}{a}+C\quad(a\ne0)$$
+@rule Ableitung der Exponentialfunktion
+$$(e^{ax})'=ae^{ax}$$
+@rule Produktregel
+$$(uv)'=u'v+uv'$$
+@subgroup Weitere Formeln
+@rule Charakteristisches Polynom (normierte DGL zweiter Ordnung)
+$$g''+pg'+qg=0\Rightarrow\lambda^2+p\lambda+q=0$$
 @rule Hilfsbedingungen und Faltung
 $$g(0)=0,\qquad g'(0)=1$$
 $$y(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau$$
@@ -925,7 +933,6 @@ $$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
 @rule Partielle Integration
 $$\int uv\,dx=u\cdot\int v\,dx-\int\left(u'\cdot\int v\,dx\right)dx$$
 @rule Stammfunktionen
-$$\int e^{ax}\,dx=\frac{e^{ax}}{a}+C\quad(a\ne0)$$
 $$\int a\sin(bu)\,du=-\frac{a}{b}\cos(bu)+C\quad(b\ne0)$$
 $$\int\sin(u)\,du=-\cos(u)+C$$
 $$\int\cos(u)\,du=\sin(u)+C$$

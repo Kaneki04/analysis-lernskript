@@ -724,9 +724,9 @@ $$y(t)=\int_0^t(t-u)\sin(u)\,du$$
 $$I_1=t[-\cos(u)]_0^t$$
 !$$I_1=t-t\cos(t)$$
 ##### Zweites Integral – partielle Integration
-@formula \int u\,v'\,dx=uv-\int u'\,v\,dx
+@formula \int uv\,dx=u\cdot\int v\,dx-\int\left(u'\cdot\int v\,dx\right)dx
 $$I_2=\int_0^t x\sin(x)\,dx$$
-@tiles pair-5 :: $u$ ableiten :: $u(x)=x,\quad u'(x)=1$ | pair-6 :: $v'$ integrieren :: $v'(x)=\sin(x),\quad v(x)=-\cos(x)$
+@tiles pair-5 :: $u$ ableiten :: $u(x)=x,\quad u'(x)=1$ | pair-6 :: $v$ integrieren :: $v(x)=\sin(x),\quad \int v\,dx=-\cos(x)$
 $$I_2=[-x\cos(x)+\sin(x)]_0^t$$
 !$$I_2=-t\cos(t)+\sin(t)$$
 #### 5. Ergebnis und Probe
@@ -874,9 +874,9 @@ $$I_1=t(-\cos(t)+1)$$
 #### 2. Zweites Integral I₂ – partielle Integration
 Wir nennen die Integrationsvariable hier $x$. So bleibt $u$ der Name des ersten Faktors in der Formel.
 $$I_2=\int_0^t x\sin(x)\,dx$$
-$$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
+$$\int uv\,dx=u\cdot\int v\,dx-\int\left(u'\cdot\int v\,dx\right)dx$$
 @visual dgl-parts
-Wähle $u(x)=x$, weil seine Ableitung $1$ ist. Integriere $v'(x)=\sin(x)$, um $v(x)=-\cos(x)$ zu erhalten.
+Wähle $u(x)=x$, also $u'(x)=1$. Wähle $v(x)=\sin(x)$ und integriere: $\int v\,dx=-\cos(x)$. Verwende eine Stammfunktion ohne zusätzliche Integrationskonstante.
 Wir berechnen zunächst die Stammfunktion ohne Grenzen.
 $$\int x\sin(x)\,dx=x(-\cos(x))-\int 1\cdot(-\cos(x))\,dx$$
 $$=-x\cos(x)+\int\cos(x)\,dx$$
@@ -923,7 +923,7 @@ Für normierte lineare DGL zweiter Ordnung mit konstanten Koeffizienten und homo
 @rule Substitution und vertauschte Grenzen
 $$-\int_b^a h(u)\,du=\int_a^b h(u)\,du$$
 @rule Partielle Integration
-$$\int u\,v'\,dx=uv-\int u'\,v\,dx$$
+$$\int uv\,dx=u\cdot\int v\,dx-\int\left(u'\cdot\int v\,dx\right)dx$$
 @rule Stammfunktionen
 $$\int a\sin(bu)\,du=-\frac{a}{b}\cos(bu)+C\quad(b\ne0)$$
 $$\int\sin(u)\,du=-\cos(u)+C$$

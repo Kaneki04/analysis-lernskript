@@ -690,10 +690,12 @@ Die Störfunktion ($7$, $t$ usw.) nach rechts bringen und für das Polynom durch
 $$2y''-3y'+4y=7\ \Rightarrow\ 2\lambda^2-3\lambda+4=0$$
 Hier gilt $g''+g=0$. Ohne $g'$ bleibt $\lambda^2+1=0$.
 !$$\lambda_1=i,\qquad\lambda_2=-i$$
-##### Allgemeine Lösung
-@formula g(t)=e^{\alpha t}(A\cos(\beta t)+B\sin(\beta t))
-@tiles plain :: Realteil :: 0 | pair-5 :: Imaginärteil :: 1
-$$g(t)=A\cos(t)+B\sin(t)$$
+##### Lösungsformel nach Nullstellen
+@tiles pair-5 :: Zwei verschiedene reelle Wurzeln $(\lambda_1\ne\lambda_2)$ :: $\begin{gathered}g(t)=Ae^{\lambda_1 t}+Be^{\lambda_2 t}\\ \lambda_1=2,\ \lambda_2=-3\ \Rightarrow\ Ae^{2t}+Be^{-3t}\end{gathered}$
+@tiles pair-6 :: Doppelte reelle Wurzel $(\lambda_1=\lambda_2=\lambda)$ :: $\begin{gathered}g(t)=(A+Bt)e^{\lambda t}\\ \lambda_1=\lambda_2=2\ \Rightarrow\ (A+Bt)e^{2t}\end{gathered}$
+@tiles keep :: Komplexes Paar $\class{pair-5}{\alpha}\pm\class{pair-6}{\beta}i$ :: $\begin{gathered}g(t)=e^{\class{pair-5}{\alpha}t}\bigl(A\cos(\class{pair-6}{\beta}t)+B\sin(\class{pair-6}{\beta}t)\bigr)\\ 2\pm3i:\quad \class{pair-5}{\alpha=2},\ \class{pair-6}{\beta=3}\\ e^{\class{pair-5}{2}t}\bigl(A\cos(\class{pair-6}{3}t)+B\sin(\class{pair-6}{3}t)\bigr)\end{gathered}$
+$\alpha$ ist der Realteil, $\beta$ die Zahl vor $i$.
+$$\begin{gathered}\text{Hier: }\lambda=\pm i\ \Rightarrow\ \alpha=0,\ \beta=1\\g(t)=\underbrace{e^{0t}}_{1}\bigl(A\cos(t)+B\sin(t)\bigr)\end{gathered}$$
 ##### Hilfsbedingungen einsetzen
 @formula g(0)=0,\qquad g'(0)=1
 $$g(0)=A=0$$
